@@ -421,6 +421,7 @@ async function fetchTransactions() {
       transactions = await res.json();
       filteredTx = [...transactions];
       renderTransactions();
+      updateDashboardBalance();
     } else {
       console.error('Failed to fetch transactions');
       showToast('Error loading transactions.', 'error', '⚠️');
@@ -683,20 +684,24 @@ $('bellBtn').addEventListener('click', () => {
 });
 
 /* ============================================================
-   BALANCE COUNTER ANIMATION
+   BALANCE DYNAMICS
    ============================================================ */
-(function animateBalance() {
+function updateDashboardBalance() {
   const el = $('balanceAmount');
   if (!el) return;
-  let count = 0;
-  const target = 45670;
-  const step = Math.ceil(target / 60);
-  const timer = setInterval(() => {
-    count = Math.min(count + step, target);
-    el.innerHTML = `₹ ${count.toLocaleString('en-IN')}<span class="balance-decimal">.00</span>`;
-    if (count >= target) clearInterval(timer);
-  }, 18);
-})();
+  const initialBalance = parseFloat(localStorage.getItem(`axia_balance_${user.id}`) || 0);
+  const totalExpenses = transactions.reduce((acc, tx) => {
+    const amt = parseFloat(tx.amount.replace(/[^\d.-]/g, ''));
+    return tx.type === 'debit' ? acc + amt : acc - amt;
+  }, 0);
+  const currentBalance = initialBalance - totalExpenses;
+  
+  el.innerHTML = `₹ ${currentBalance.toLocaleString('en-IN')}<span class="balance-decimal">.00</span>`;
+  
+  // Update other dynamic stats
+  const spendVal = qs('.stat-value', $('statsCard')?.children[1]);
+  if (spendVal) spendVal.textContent = `₹ ${totalExpenses.toLocaleString('en-IN')}`;
+}
 
 /* ============================================================
    ADD GOAL BUTTON
@@ -719,5 +724,33 @@ $('mainContent')?.addEventListener('scroll', () => {
 /* ============================================================
    INIT
    ============================================================ */
+/* ============================================================
+   ONBOARDING
+   ============================================================ */
+const onboardModal = $('onboardingModal');
+const onboardForm  = $('onboardingForm');
+
+function checkOnboarding() {
+  const key = `axia_balance_${user.id}`;
+  if (!localStorage.getItem(key)) {
+    onboardModal.style.display = 'flex';
+  } else {
+    updateDashboardBalance();
+  }
+}
+
+onboardForm?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const val = $('initBalance').value;
+  localStorage.setItem(`axia_balance_${user.id}`, val);
+  onboardModal.style.display = 'none';
+  showToast('Setup complete! Welcome to Axia.', 'success', '✨');
+  updateDashboardBalance();
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
 showPage('dashboard');
-setTimeout(() => showToast(`Welcome back, ${user.name || 'User'}! ✦ AI analysis ready.`, 'success', '🚀'), 900);
+checkOnboarding();
+setTimeout(() => showToast(`Welcome back, ${user.name.split(' ')[0]}! ✦ AI analysis ready.`, 'success', '🚀'), 900);

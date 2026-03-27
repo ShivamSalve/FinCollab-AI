@@ -13,6 +13,27 @@
 </head>
 <body>
 
+<!-- ONBOARDING MODAL -->
+<div id="onboardingModal" class="modal-overlay" role="dialog" aria-modal="true" style="display:none;z-index:9999;">
+  <div class="modal-box glassmorphism" style="max-width:480px;text-align:center;">
+    <div class="modal-logo" style="font-size:40px;margin-bottom:20px;">✦</div>
+    <h2 class="modal-title" style="font-size:24px;margin-bottom:10px;">Welcome to Axia!</h2>
+    <p style="color:var(--text-secondary);margin-bottom:24px;">Let's get your dashboard ready. What is your current bank balance?</p>
+    <form id="onboardingForm">
+      <div class="form-group" style="text-align:left;">
+        <label>Initial Balance (₹)</label>
+        <div class="input-wrapper">
+          <span class="input-prefix">₹</span>
+          <input type="number" id="initBalance" placeholder="50000" min="0" required style="width:100%;" />
+        </div>
+      </div>
+      <button type="submit" class="btn-primary w-full" style="margin-top:20px;">
+        <span>Start My Journey</span>
+      </button>
+    </form>
+  </div>
+</div>
+
 <!-- ADD EXPENSE MODAL -->
 <div id="addExpenseModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Add Expense Modal">
   <div class="modal-box glassmorphism">
@@ -210,7 +231,7 @@
             <div class="welcome-greeting">Welcome Back, Alex! 👋</div>
             <div class="welcome-subtitle">Account Holder: <strong>Alex R.</strong></div>
             <div class="balance-label">Current Bank Balance</div>
-            <div class="balance-amount" id="balanceAmount">₹ 45,670<span class="balance-decimal">.00</span></div>
+            <div class="balance-amount" id="balanceAmount">₹ 0<span class="balance-decimal">.00</span></div>
             <div class="balance-change positive">
               <span class="change-arrow">↑</span> +₹ 2,340 this month
             </div>
