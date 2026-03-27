@@ -8,67 +8,50 @@ const JWT_SECRET = process.env.JWT_SECRET || 'axia_finance_secret_key_2026';
 // @route   POST /api/auth/register
 // @desc    Register a new user
 router.post('/register', async (req, res) => {
-  const { name, email, password } = req.body;
-
   try {
+    const { name, email, password } = req.body;
+    if (!name || !email || !password) return res.status(400).json({ msg: 'Please enter all fields' });
+
     // Check if user already exists
-    let user = await User.findOne({ email });
-    if (user) {
-      return res.status(400).json({ msg: 'An account with this email already exists.' });
-    }
+    let user = await User.findOne({ email: email.toLowerCase() });
+    if (user) return res.status(400).json({ msg: 'User already exists' });
 
-    // Create new user
     user = new User({ name, email, password });
-    await user.save();
+    const savedUser = await user.save();
 
-    // Generate JWT
-    const token = jwt.sign(
-      { id: user._id, name: user.name, email: user.email },
-      JWT_SECRET,
-      { expiresIn: '7d' }
-    );
+    const token = jwt.sign({ id: savedUser._id }, JWT_SECRET, { expiresIn: '7d' });
 
-    res.json({
+    res.status(200).json({
       token,
-      user: { id: user._id, name: user.name, email: user.email }
+      user: { id: savedUser._id, name: savedUser.name, email: savedUser.email }
     });
   } catch (err) {
-    console.error('Register error:', err.message);
+    console.error('SERVER ERROR DURING REGISTRATION:', err.message);
     res.status(500).json({ msg: 'Server error. Please try again.' });
   }
 });
 
 // @route   POST /api/auth/login
-// @desc    Login user & return JWT
+// @desc    Login user
 router.post('/login', async (req, res) => {
-  const { email, password } = req.body;
-
   try {
-    // Check if user exists
-    const user = await User.findOne({ email });
-    if (!user) {
-      return res.status(400).json({ msg: 'Invalid email or password.' });
-    }
+    const { email, password } = req.body;
+    if (!email || !password) return res.status(400).json({ msg: 'Enter email and password' });
 
-    // Compare password
+    const user = await User.findOne({ email: email.toLowerCase() });
+    if (!user) return res.status(400).json({ msg: 'Invalid credentials' });
+
     const isMatch = await user.comparePassword(password);
-    if (!isMatch) {
-      return res.status(400).json({ msg: 'Invalid email or password.' });
-    }
+    if (!isMatch) return res.status(400).json({ msg: 'Invalid credentials' });
 
-    // Generate JWT
-    const token = jwt.sign(
-      { id: user._id, name: user.name, email: user.email },
-      JWT_SECRET,
-      { expiresIn: '7d' }
-    );
+    const token = jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn: '7d' });
 
-    res.json({
+    res.status(200).json({
       token,
       user: { id: user._id, name: user.name, email: user.email }
     });
   } catch (err) {
-    console.error('Login error:', err.message);
+    console.error('SERVER ERROR DURING LOGIN:', err.message);
     res.status(500).json({ msg: 'Server error. Please try again.' });
   }
 });

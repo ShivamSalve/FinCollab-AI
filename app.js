@@ -5,6 +5,13 @@
 
 'use strict';
 
+/* ── Auth Check ───────────────────────────────────────────── */
+if (!localStorage.getItem('axia_token')) {
+  window.location.href = 'login.html';
+}
+
+const user = JSON.parse(localStorage.getItem('axia_user') || '{}');
+
 /* ── Utility helpers ──────────────────────────────────────── */
 const $ = id => document.getElementById(id);
 const qs = (sel, root = document) => root.querySelector(sel);
@@ -184,7 +191,10 @@ qsAll('.profile-menu-item').forEach(item => {
       showPage('profile');
       showToast('Navigated to Profile & Settings.', 'info', '👤');
     } else if (text.includes('Logout')) {
-      showToast('Logging out… See you soon, Alex!', 'info', '👋');
+      showToast('Logging out… See you soon!', 'info', '👋');
+      localStorage.removeItem('axia_token');
+      localStorage.removeItem('axia_user');
+      setTimeout(() => { window.location.href = 'login.html'; }, 1000);
       closeProfilePanel();
     } else {
       showToast(`Opening ${text.replace(/^[^\w]+/, '').trim()}…`, 'info', 'ℹ️');
@@ -710,4 +720,4 @@ $('mainContent')?.addEventListener('scroll', () => {
    INIT
    ============================================================ */
 showPage('dashboard');
-setTimeout(() => showToast('Welcome back, Alex! ✦ AI analysis ready.', 'success', '🚀'), 900);
+setTimeout(() => showToast(`Welcome back, ${user.name || 'User'}! ✦ AI analysis ready.`, 'success', '🚀'), 900);
