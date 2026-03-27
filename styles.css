@@ -55,6 +55,38 @@
   --trs-slow: 0.4s cubic-bezier(0.4,0,0.2,1);
 }
 
+/* ---------- Dark Mode Overrides ---------- */
+body.dark-mode {
+  --bg-deep:       #0a0d14;
+  --bg-panel:      #0f1420;
+  --bg-card:       #141928;
+  --bg-card-hover: #1a2235;
+  --bg-input:      #1c2540;
+  --bg-border:     rgba(255,255,255,0.06);
+  --accent-blue:   #3b82f6;
+  --text-primary:  #f1f5f9;
+  --text-secondary:#94a3b8;
+  --text-muted:    #475569;
+  --glass-bg:      rgba(15,20,32,0.72);
+  --glass-border:  rgba(255,255,255,0.08);
+  --shadow-card:   0 4px 32px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.04) inset;
+}
+body.dark-mode .sidebar, body.dark-mode .right-panel {
+  background: linear-gradient(180deg, #0d1220 0%, #0a0e1a 100%);
+}
+body.dark-mode .topbar {
+  background: rgba(10,13,20,0.85);
+}
+body.dark-mode .quick-add-header {
+  background: rgba(255,255,255,0.03);
+}
+body.dark-mode .sidebar-user:hover {
+  background: rgba(255,255,255,0.05);
+}
+body.dark-mode .toggle-slider {
+  background: rgba(255,255,255,0.1);
+}
+
 /* ---------- Reset & Base ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -553,7 +585,7 @@ body {
    ============================================================ */
 .right-panel {
   width: var(--right-panel-w);
-  background: linear-gradient(180deg, #0d1220 0%, #0a0e1a 100%);
+  background: var(--bg-panel);
   border-left: 1px solid var(--bg-border);
   display: flex; flex-direction: column; gap: 0;
   overflow-y: auto;

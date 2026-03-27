@@ -751,6 +751,38 @@ onboardForm?.addEventListener('submit', (e) => {
 /* ============================================================
    INIT
    ============================================================ */
+/* ============================================================
+   PREFERENCES & TOGGLES
+   ============================================================ */
+function initSettings() {
+  const dm = $('toggleDarkMode');
+  const notif = $('toggleNotifications');
+  const ai = $('toggleAI');
+  const reports = $('toggleReports');
+
+  // Load saved prefs
+  if (localStorage.getItem('axia_dark_mode') === 'true') {
+    document.body.classList.add('dark-mode');
+    if (dm) dm.checked = true;
+  }
+
+  // Listeners
+  dm?.addEventListener('change', () => {
+    const isDark = dm.checked;
+    document.body.classList.toggle('dark-mode', isDark);
+    localStorage.setItem('axia_dark_mode', isDark);
+    showToast(`${isDark ? 'Dark Mode' : 'Royal Blue'} theme activated.`, 'success', '🎨');
+  });
+
+  notif?.addEventListener('change', () => showToast(`Notifications ${notif.checked ? 'enabled' : 'disabled'}.`, 'info', '🔔'));
+  ai?.addEventListener('change', () => showToast(`AI Suggestions ${ai.checked ? 'on' : 'off'}.`, 'info', '🤖'));
+  reports?.addEventListener('change', () => showToast(`Weekly Reports ${reports.checked ? 'scheduled' : 'paused'}.`, 'info', '📧'));
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
 showPage('dashboard');
 checkOnboarding();
+initSettings();
 setTimeout(() => showToast(`Welcome back, ${user.name.split(' ')[0]}! ✦ AI analysis ready.`, 'success', '🚀'), 900);
