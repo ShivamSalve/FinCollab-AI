@@ -1,6 +1,11 @@
 const mongoose = require('mongoose');
 
 const transactionSchema = new mongoose.Schema({
+  userId: { 
+    type: mongoose.Schema.Types.ObjectId, 
+    ref: 'User',
+    required: true
+  },
   desc: { type: String, required: true },
   category: { type: String, required: true },
   date: { type: String, required: true }, // Keeping as string to match current frontend formatting (e.g., '09/05/2026')

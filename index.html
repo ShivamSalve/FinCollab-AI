@@ -27,9 +27,41 @@
           <input type="number" id="initBalance" placeholder="50000" min="0" required style="width:100%;" />
         </div>
       </div>
+      <div class="form-group" style="text-align:left; margin-top:16px;">
+        <label>Monthly Budget (₹)</label>
+        <div class="input-wrapper">
+          <span class="input-prefix">₹</span>
+          <input type="number" id="initBudget" placeholder="25000" min="0" required style="width:100%;" />
+        </div>
+      </div>
       <button type="submit" class="btn-primary w-full" style="margin-top:20px;">
         <span>Start My Journey</span>
       </button>
+    </form>
+  </div>
+</div>
+
+<!-- SET BUDGETS MODAL -->
+<div id="setBudgetsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Set Budgets Modal">
+  <div class="modal-box glassmorphism" style="max-width:520px;">
+    <div class="modal-header">
+      <h2 class="modal-title">📊 Set Monthly Budgets</h2>
+      <button id="closeBudgetsModal" class="modal-close" aria-label="Close modal">✕</button>
+    </div>
+    <form id="setBudgetsForm" class="expense-form" autocomplete="off">
+      <p style="color:var(--text-secondary); margin-bottom:15px; font-size:14px;">Define exact limits for each category. These power your insights.</p>
+      
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom: 24px;">
+        <div class="form-group"><label>🛒 Groceries</label><input class="form-input" type="number" id="bud-groceries" placeholder="0" min="0"></div>
+        <div class="form-group"><label>🏠 Rent & Housing</label><input class="form-input" type="number" id="bud-rent" placeholder="0" min="0"></div>
+        <div class="form-group"><label>🎬 Entertainment</label><input class="form-input" type="number" id="bud-entertainment" placeholder="0" min="0"></div>
+        <div class="form-group"><label>🍽️ Dining Out</label><input class="form-input" type="number" id="bud-dining" placeholder="0" min="0"></div>
+        <div class="form-group"><label>🚗 Transport</label><input class="form-input" type="number" id="bud-transport" placeholder="0" min="0"></div>
+        <div class="form-group"><label>💊 Health & Fitness</label><input class="form-input" type="number" id="bud-health" placeholder="0" min="0"></div>
+        <div class="form-group"><label>⚡ Utilities</label><input class="form-input" type="number" id="bud-utilities" placeholder="0" min="0"></div>
+        <div class="form-group"><label>🛍️ Shopping</label><input class="form-input" type="number" id="bud-shopping" placeholder="0" min="0"></div>
+      </div>
+      <button type="submit" class="btn-primary w-full">Save Specific Budgets →</button>
     </form>
   </div>
 </div>
@@ -413,9 +445,12 @@
 
     <!-- BUDGETS PAGE -->
     <div class="page-content hidden" id="page-budgets">
-      <div class="page-hero">
-        <h1 class="page-title">Smart Budgets</h1>
-        <p class="page-desc">AI-optimized budget tracking across all categories</p>
+      <div class="page-hero" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h1 class="page-title">Smart Budgets</h1>
+          <p class="page-desc">Tracking manually against your specific targets</p>
+        </div>
+        <button class="btn-primary" id="openBudgetsBtn" style="height: fit-content;">Update Budgets</button>
       </div>
       <div class="budgets-grid" id="budgetsGrid">
         <!-- injected by JS -->
@@ -529,27 +564,7 @@
         <button class="rp-more" aria-label="More alerts">···</button>
       </div>
       <div class="alerts-list" id="alertsList">
-        <div class="alert-item alert-warning" role="alert">
-          <div class="alert-icon">⚠️</div>
-          <div class="alert-body">
-            <div class="alert-type">Anomaly Detected</div>
-            <div class="alert-text">Electricity bill is <strong>22% higher</strong> than usual. Review now.</div>
-          </div>
-        </div>
-        <div class="alert-item alert-info" role="alert">
-          <div class="alert-icon">📺</div>
-          <div class="alert-body">
-            <div class="alert-type">Subscription Audit</div>
-            <div class="alert-text">You have <strong>2 unused</strong> streaming subscriptions. Cancel?</div>
-          </div>
-        </div>
-        <div class="alert-item alert-success" role="alert">
-          <div class="alert-icon">✅</div>
-          <div class="alert-body">
-            <div class="alert-type">Goal Update</div>
-            <div class="alert-text">On track for <strong>'New Car'</strong> savings goal! 🎉</div>
-          </div>
-        </div>
+        <!-- Injected dynamically by app.js based on user inputs -->
       </div>
     </section>
 
@@ -582,45 +597,7 @@
         <button class="rp-add-goal" id="addGoalBtn" aria-label="Add goal">+</button>
       </div>
       <div class="goals-list" id="goalsList">
-        <div class="goal-item">
-          <div class="goal-info">
-            <span class="goal-icon">🚗</span>
-            <div>
-              <div class="goal-name">New Car</div>
-              <div class="goal-meta">₹ 80,000 goal</div>
-            </div>
-          </div>
-          <div class="goal-progress-wrap">
-            <div class="goal-bar-bg"><div class="goal-bar-fill" style="width:65%;background:var(--accent-green)"></div></div>
-            <span class="goal-pct">65%</span>
-          </div>
-        </div>
-        <div class="goal-item">
-          <div class="goal-info">
-            <span class="goal-icon">🏖️</span>
-            <div>
-              <div class="goal-name">Vacation Fund</div>
-              <div class="goal-meta">₹ 30,000 goal</div>
-            </div>
-          </div>
-          <div class="goal-progress-wrap">
-            <div class="goal-bar-bg"><div class="goal-bar-fill" style="width:42%;background:var(--accent-blue)"></div></div>
-            <span class="goal-pct">42%</span>
-          </div>
-        </div>
-        <div class="goal-item">
-          <div class="goal-info">
-            <span class="goal-icon">🏥</span>
-            <div>
-              <div class="goal-name">Emergency Fund</div>
-              <div class="goal-meta">₹ 1,00,000 goal</div>
-            </div>
-          </div>
-          <div class="goal-progress-wrap">
-            <div class="goal-bar-bg"><div class="goal-bar-fill" style="width:83%;background:var(--accent-green)"></div></div>
-            <span class="goal-pct">83%</span>
-          </div>
-        </div>
+        <!-- Injected dynamically by app.js based on custom inputs -->
       </div>
     </section>
 

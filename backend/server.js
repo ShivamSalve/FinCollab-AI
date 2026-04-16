@@ -6,8 +6,14 @@ const cors = require('cors');
 const app = express();
 
 // Middleware
-app.use(express.json()); // Body Parsing
-app.use(cors()); // Allow frontend to call the API
+app.use(express.json());
+app.use(cors());
+
+// Global Logger
+app.use((req, res, next) => {
+  console.log(`[${new Date().toLocaleTimeString()}] ${req.method} ${req.url}`);
+  next();
+});
 
 // Connect to MongoDB
 // Just connect with no options
@@ -18,6 +24,9 @@ mongoose.connect(process.env.MONGO_URI)
 // Define Routes
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/transactions', require('./routes/transactions'));
+app.use('/api/investments', require('./routes/investments'));
+app.use('/api/ai', require('./routes/ai'));
+app.use('/api/chat', require('./routes/chat'));
 
 const PORT = process.env.PORT || 5000;
 

@@ -18,6 +18,14 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
     minlength: 6
+  },
+  income: {
+    type: Number,
+    default: 0
+  },
+  hasSetIncome: {
+    type: Boolean,
+    default: false
   }
 }, { timestamps: true });
 
