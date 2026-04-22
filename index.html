@@ -94,6 +94,7 @@
             <option value="health">💊 Health & Fitness</option>
             <option value="shopping">🛍️ Shopping</option>
             <option value="utilities">⚡ Utilities</option>
+            <option value="investment">📈 Investment</option>
           </select>
           <span class="ai-predict-indicator" id="aiCategoryHint"></span>
         </div>
@@ -505,6 +506,44 @@
           </div>
           <div class="inv-chart-wrap">
             <canvas id="perfChart" aria-label="Investment performance line chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Investment Simulator -->
+        <div class="card glassmorphism inv-card" id="invSimulator" style="grid-column: 1 / -1;">
+          <div class="card-title" style="color: var(--accent-blue);">✦ AI Investment Simulator</div>
+          <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">Simulate potential returns or losses over a 30-day period based on real-time market risk profiles.</p>
+          
+          <div style="display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap;">
+            <div class="form-group" style="flex: 1; min-width: 200px;">
+              <label>Investment Amount (₹)</label>
+              <input type="number" id="simAmount" class="form-input" placeholder="e.g. 50000" min="0" style="width: 100%; background: var(--bg-input);">
+            </div>
+            <div class="form-group" style="flex: 1; min-width: 200px;">
+              <label>Risk Profile &amp; Asset Class</label>
+              <select id="simRisk" class="form-input" style="width: 100%; background: var(--bg-input);">
+                <option value="low">🛡️ Low Risk (Govt Bonds, FDs)</option>
+                <option value="medium">📊 Medium Risk (Index Funds, Bluechips)</option>
+                <option value="high">🚀 High Risk (Crypto, Options)</option>
+              </select>
+            </div>
+            <button class="btn-primary" id="btnSimulate" style="height: 42px; padding: 0 24px; white-space: nowrap;">Run Simulation →</button>
+          </div>
+          
+          <!-- Simulation Results -->
+          <div id="simResult" style="margin-top: 24px; padding: 20px; border-radius: var(--radius-md); background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.15); display: none; animation: slideDown 0.3s ease;">
+            <div style="font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);">30-Day Forecast Results</div>
+            <div style="display: flex; gap: 32px; flex-wrap: wrap;">
+               <div>
+                 <div style="font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Expected Value</div>
+                 <div id="simExpected" style="font-size: 24px; font-weight: 800; font-family: var(--font-brand); color: var(--text-primary);">₹ 0</div>
+               </div>
+               <div>
+                 <div style="font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Projected P/L</div>
+                 <div id="simPL" style="font-size: 24px; font-weight: 800; font-family: var(--font-brand);">0</div>
+               </div>
+            </div>
+            <div id="simDesc" style="margin-top: 14px; font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; padding-top: 14px; border-top: 1px solid rgba(59,130,246,0.1);"></div>
           </div>
         </div>
 

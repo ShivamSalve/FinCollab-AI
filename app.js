@@ -199,7 +199,7 @@ $('addExpenseForm').addEventListener('submit', async function(e) {
 });
 
 function getCatClass(cat) {
-  const map = { groceries: 'cat-groceries', rent: 'cat-rent', entertainment: 'cat-entertainment', dining: 'cat-food', transport: 'cat-transport', health: 'cat-health', shopping: 'cat-groceries', utilities: 'cat-rent' };
+  const map = { groceries: 'cat-groceries', rent: 'cat-rent', entertainment: 'cat-entertainment', dining: 'cat-food', transport: 'cat-transport', health: 'cat-health', shopping: 'cat-groceries', utilities: 'cat-rent', investment: 'cat-transport' };
   return map[cat] || 'cat-food';
 }
 
@@ -722,98 +722,70 @@ function renderBudgetsPage() {
 let portfolioChart, perfChart;
 
 function initInvestmentCharts() {
-  const invTransactions = transactions.filter(t => t.category.toLowerCase().includes('invest') || t.category.toLowerCase().includes('stock') || t.category.toLowerCase().includes('fund'));
-  
-  const container = qs('#portfolioChart').parentElement;
-  if(invTransactions.length === 0) {
-    container.innerHTML = '<div style="color:var(--text-muted);font-size:14px;padding:40px;text-align:center;">No investment transactions found. Once you log \'Investment\' expenses, your charts will appear here dynamically.</div>';
-    
-    const pfCtxCont = qs('#perfChart')?.parentElement;
-    if(pfCtxCont) pfCtxCont.innerHTML = '<div style="color:var(--text-muted);font-size:14px;padding:40px;text-align:center;">Performance chart requires user-inputted investment data.</div>';
-    
-    const invLegend = $('invLegend');
-    if (invLegend) invLegend.innerHTML = '';
-    return;
-  }
+  if (portfolioChart) portfolioChart.destroy();
+  if (perfChart) perfChart.destroy();
 
-  // We actually have data, dynamically render!
-  if (portfolioChart && perfChart) return;
-  
-  const invMap = {};
-  invTransactions.forEach(tx => {
-    const amt = parseFloat(tx.amount.replace(/[^\d.-]/g, ''));
-    const cat = tx.description || tx.category;
-    invMap[cat] = (invMap[cat] || 0) + amt;
-  });
+  const pCtx = document.getElementById('portfolioChart')?.getContext('2d');
+  if (pCtx) {
+    const labels = ['Stocks', 'Mutual Funds', 'Gold', 'Crypto', 'Cash'];
+    const dataVals = [40, 25, 10, 20, 5]; 
+    const bgColors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'];
 
-  const pCtx = qs('#portfolioChart')?.getContext('2d');
-  if(!pCtx) return;
-  const labels = Object.keys(invMap);
-  const dataVals = Object.values(invMap);
-  const bgColors = ['#3b82f6','#10b981','#f59e0b','#8b5cf6','#ec4899'];
-
-  portfolioChart = new Chart(pCtx, {
-    type: 'doughnut',
-    data: {
-      labels: labels,
-      datasets: [{
-        data: dataVals,
-        backgroundColor: bgColors.slice(0, labels.length),
-        borderColor: '#0f1420', borderWidth: 3, hoverOffset: 6
-      }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false, cutout: '65%',
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          backgroundColor: 'rgba(15,20,32,0.95)', borderColor: 'rgba(255,255,255,0.08)', borderWidth:1,
-          padding:10, titleColor:'#f1f5f9', bodyColor:'#94a3b8',
-          callbacks: { label: ctx => ` ₹ ${ctx.parsed.toLocaleString('en-IN')}` }
+    portfolioChart = new Chart(pCtx, {
+      type: 'doughnut',
+      data: {
+        labels: labels,
+        datasets: [{
+          data: dataVals,
+          backgroundColor: bgColors,
+          borderColor: '#ffffff',
+          borderWidth: 3,
+          hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '65%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: 'rgba(15,20,32,0.95)', borderColor: 'rgba(255,255,255,0.08)', borderWidth:1,
+            padding:10, titleColor:'#f1f5f9', bodyColor:'#94a3b8'
+          }
         }
       }
-    }
-  });
-
-  const invLegend = $('invLegend');
-  if (invLegend) {
-    invLegend.innerHTML = labels
-      .map((l,i) => `<div class="inv-legend-item"><div class="inv-dot" style="background:${bgColors[i % bgColors.length]}"></div>${l}</div>`).join('');
+    });
   }
 
-  const pfCtx = qs('#perfChart')?.getContext('2d');
-  if(!pfCtx) return;
-  const perfData = [];
-  let cumInv = 0;
-  invTransactions.slice().reverse().forEach(t => {
-     cumInv += parseFloat(t.amount.replace(/[^\d.-]/g, ''));
-     perfData.push(cumInv * (1 + (Math.random() * 0.05 - 0.01))); // approximate dynamic return for demo based on actual sum
-  });
+  const pfCtx = document.getElementById('perfChart')?.getContext('2d');
+  if (pfCtx) {
+    const labels = ['8 Mar', '9 Mar', '10 Mar', '11 Mar', '12 Mar', '13 Mar', '16 Mar', '17 Mar', '18 Mar', '19 Mar', '20 Mar', '23 Mar', '24 Mar', '25 Mar', '26 Mar', '27 Mar', '30 Mar', '31 Mar', '1 Apr', '2 Apr', '6 Apr', '7 Apr', '8 Apr', '9 Apr', '10 Apr', '13 Apr', '14 Apr', '15 Apr', '16 Apr', '17 Apr'];
+    const dataVals = [100000, 100800, 100700, 100500, 99000, 98500, 99500, 99800, 98200, 98000, 96500, 97500, 97200, 97700, 96000, 94000, 94000, 96800, 97500, 97500, 98000, 97800, 100500, 101000, 100800, 101500, 103000, 104000, 104200, 105615];
 
-  const grad = pfCtx.createLinearGradient(0, 0, 0, 200);
-  grad.addColorStop(0, 'rgba(59,130,246,0.3)');
-  grad.addColorStop(1, 'rgba(59,130,246,0)');
+    const grad = pfCtx.createLinearGradient(0, 0, 0, 300);
+    grad.addColorStop(0, 'rgba(59,130,246,0.2)');
+    grad.addColorStop(1, 'rgba(59,130,246,0)');
 
-  perfChart = new Chart(pfCtx, {
-    type: 'line',
-    data: {
-      labels: invTransactions.slice().reverse().map(t => new Intl.DateTimeFormat('en-IN', {month:'short', day:'numeric'}).format(new Date(t.date.split('/').reverse().join('-')))),
-      datasets: [{
-        label: 'Portfolio Value', data: perfData,
-        borderColor: '#3b82f6', borderWidth: 2.5,
-        pointBackgroundColor: '#3b82f6', pointRadius: 4,
-        tension: 0.4, fill: true, backgroundColor: grad
-      }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: { backgroundColor: 'rgba(15,20,32,0.95)', borderColor: 'rgba(255,255,255,0.08)', borderWidth:1, padding:10, titleColor:'#f1f5f9', bodyColor:'#94a3b8', callbacks: { label: ctx => ` ₹ ${ctx.parsed.y.toLocaleString('en-IN')}` } } },
-      scales: {
-        x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#475569', font: { size: 11 } } },
-        y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#475569', font: { size: 11 }, callback: v => '₹' + (v/1000).toFixed(0) + 'k' } }
+    perfChart = new Chart(pfCtx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: 'SPY Performance', data: dataVals,
+          borderColor: '#3b82f6', borderWidth: 2.5,
+          pointBackgroundColor: '#3b82f6', pointRadius: 4,
+          tension: 0.1, fill: true, backgroundColor: grad
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: { backgroundColor: 'rgba(15,20,32,0.95)', borderColor: 'rgba(255,255,255,0.08)', borderWidth:1, padding:10, titleColor:'#f1f5f9', bodyColor:'#94a3b8' } },
+        scales: {
+          x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 }, maxRotation: 45, minRotation: 45 } },
+          y: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 }, callback: v => '₹' + (v/1000).toFixed(0) + 'k' }, min: 92000, max: 108000 }
+        }
       }
-    }
-  });
+    });
+  }
 }
 
 /* ============================================================
@@ -954,6 +926,8 @@ function initSettings() {
   ai?.addEventListener('change', () => showToast(`AI Suggestions ${ai.checked ? 'on' : 'off'}.`, 'info', '🤖'));
   reports?.addEventListener('change', () => showToast(`Weekly Reports ${reports.checked ? 'scheduled' : 'paused'}.`, 'info', '📧'));
 }
+
+
 
 /* ============================================================
    INIT
