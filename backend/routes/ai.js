@@ -2,19 +2,24 @@ const express = require('express');
 const router = express.Router();
 const Groq = require('groq-sdk');
 
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+const groq = process.env.GROQ_API_KEY?.trim()
+  ? new Groq({ apiKey: process.env.GROQ_API_KEY.trim() })
+  : null;
 
-console.log('✦ AI Route Loaded. Key status:', process.env.GROQ_API_KEY ? 'Present' : 'MISSING');
+console.log('✦ AI Route Loaded. Key status:', groq ? 'Present' : 'MISSING');
+
+function requireGroq(res) {
+  if (groq) return true;
+  res.status(503).json({ msg: 'AI features require GROQ_API_KEY in backend/.env' });
+  return false;
+}
 
 router.post('/generate-tips', async (req, res) => {
   console.log('✦ AI Request: Processing tips for user transactions...');
+  if (!requireGroq(res)) return;
   const { transactions, budgets } = req.body;
 
   try {
-    if (!process.env.GROQ_API_KEY) {
-      throw new Error('GROQ_API_KEY is missing in backend .env');
-    }
-
     const prompt = `
       You are a smart financial advisor. Analyze these 15 transactions and user budgets.
       Suggest 3-4 ultra-short tips. Be witty and specific.
@@ -58,6 +63,7 @@ router.post('/generate-tips', async (req, res) => {
 router.post('/categorize', async (req, res) => {
   const { description } = req.body;
   if (!description) return res.status(400).json({ msg: 'Description is required' });
+  if (!requireGroq(res)) return;
 
   try {
     const prompt = `
@@ -88,6 +94,7 @@ router.post('/categorize', async (req, res) => {
 // @desc    Generate a spending forecast for next month
 router.post('/forecast', async (req, res) => {
   const { transactions, balance } = req.body;
+  if (!requireGroq(res)) return;
   
   try {
     const prompt = `
@@ -122,6 +129,7 @@ router.post('/forecast', async (req, res) => {
 // @desc    Simulate investment returns based on risk
 router.post('/simulate', async (req, res) => {
   const { amount, risk } = req.body;
+  if (!requireGroq(res)) return;
   
   try {
     const prompt = `
@@ -148,4 +156,3 @@ router.post('/simulate', async (req, res) => {
 });
 
 module.exports = router;
-
