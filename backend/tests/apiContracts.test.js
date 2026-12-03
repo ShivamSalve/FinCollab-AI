@@ -137,3 +137,76 @@ for (const contractId of ['auth-login', 'auth-register']) {
     }
   });
 }
+
+test('demo session is disabled outside Vercel unless explicitly enabled', async () => {
+  const originalDemoMode = process.env.DEMO_MODE;
+  const originalVercel = process.env.VERCEL;
+  delete process.env.DEMO_MODE;
+  delete process.env.VERCEL;
+
+  try {
+    const response = await fetch(`${baseUrl}/api/auth/demo`, { method: 'POST' });
+    assert.equal(response.status, 404);
+  } finally {
+    if (originalDemoMode === undefined) delete process.env.DEMO_MODE;
+    else process.env.DEMO_MODE = originalDemoMode;
+    if (originalVercel === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = originalVercel;
+  }
+});
+
+test('demo session creates and returns the shared demo user', async () => {
+  const originalDemoMode = process.env.DEMO_MODE;
+  const originalVercel = process.env.VERCEL;
+  const originalDemoEmail = process.env.DEMO_ACCOUNT_EMAIL;
+  const originalFindOne = User.findOne;
+  const originalSave = User.prototype.save;
+  const demoUser = {
+    _id: '0123456789abcdef01234567',
+    name: 'FinCollab Demo',
+    email: 'demo@example.test',
+    income: 0,
+    hasSetIncome: false,
+    isDemo: true
+  };
+  let lookupCount = 0;
+  process.env.DEMO_MODE = 'true';
+  delete process.env.VERCEL;
+  process.env.DEMO_ACCOUNT_EMAIL = demoUser.email;
+  User.findOne = async () => {
+    lookupCount += 1;
+    return null;
+  };
+  User.prototype.save = async function () {
+    assert.equal(this.name, demoUser.name);
+    assert.equal(this.email, demoUser.email);
+    assert.equal(this.password.length, 64);
+    assert.equal(this.isDemo, true);
+    return demoUser;
+  };
+
+  try {
+    const response = await fetch(`${baseUrl}/api/auth/demo`, { method: 'POST' });
+    const payload = await response.json();
+
+    assert.equal(response.status, 200);
+    assert.equal(lookupCount, 2);
+    assert.ok(payload.token);
+    assert.deepEqual(payload.user, {
+      id: demoUser._id,
+      name: demoUser.name,
+      email: demoUser.email,
+      income: demoUser.income,
+      hasSetIncome: demoUser.hasSetIncome
+    });
+  } finally {
+    User.findOne = originalFindOne;
+    User.prototype.save = originalSave;
+    if (originalDemoMode === undefined) delete process.env.DEMO_MODE;
+    else process.env.DEMO_MODE = originalDemoMode;
+    if (originalVercel === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = originalVercel;
+    if (originalDemoEmail === undefined) delete process.env.DEMO_ACCOUNT_EMAIL;
+    else process.env.DEMO_ACCOUNT_EMAIL = originalDemoEmail;
+  }
+});

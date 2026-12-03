@@ -8,7 +8,7 @@ import SetBudgetsModal from './Modals/SetBudgetsModal';
 import UpdateIncomeModal from './Modals/UpdateIncomeModal';
 import { useUI } from '../context/UIContext';
 
-const Layout = ({ children, user, setUser }) => {
+const Layout = ({ children, user, setUser, demoMode = false }) => {
   const [profileOpen, setProfileOpen] = useState(false);
   const [notificationOpen, setNotificationOpen] = useState(false);
   const { 
@@ -49,6 +49,22 @@ const Layout = ({ children, user, setUser }) => {
         >
           Research prototype, not investment advice. Paper-trading simulation only; no real trades are placed.
         </div>
+        {demoMode && (
+          <div
+            role="note"
+            aria-label="Shared demo account notice"
+            style={{
+              padding: '8px 18px',
+              color: '#1e3a8a',
+              background: '#dbeafe',
+              borderBottom: '1px solid #93c5fd',
+              fontSize: '12px',
+              fontWeight: 600
+            }}
+          >
+            Public shared demo account: changes are visible to all visitors and may be reset at any time.
+          </div>
+        )}
         {children}
       </main>
 
@@ -57,6 +73,7 @@ const Layout = ({ children, user, setUser }) => {
         user={user} 
         onClose={() => setProfileOpen(false)} 
         onLogout={handleLogout} 
+        demoMode={demoMode}
       />
 
       <NotificationsPanel 

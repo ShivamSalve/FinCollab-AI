@@ -98,6 +98,12 @@ npm run dev
 
 The Vite development server proxies `/api` requests to the backend on port `5000`.
 
+### Vercel shared demo
+
+On Vercel, the frontend automatically starts a shared demo session and skips the login page. The backend creates or reuses the `demo@fincollab.local` MongoDB user; set `DEMO_ACCOUNT_EMAIL` in Vercel if you want another demo identity. Set `MONGO_URI` and a private `JWT_SECRET` for the backend in Vercel's project environment variables.
+
+The shared demo is writable: profile, income, and transaction changes are visible to all visitors using the same database. Do not use a production database or real user data for the public demo. Local development keeps the normal login flow unless `DEMO_MODE=true` is set for the backend.
+
 Run the workspace tests and type-check from the repository root:
 
 ```powershell

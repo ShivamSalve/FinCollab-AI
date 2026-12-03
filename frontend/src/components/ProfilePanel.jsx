@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 
-const ProfilePanel = ({ isOpen, user, onClose, onLogout }) => {
+const ProfilePanel = ({ isOpen, user, onClose, onLogout, demoMode = false }) => {
   const navigate = useNavigate();
   if (!isOpen) return null;
 
@@ -29,7 +29,7 @@ const ProfilePanel = ({ isOpen, user, onClose, onLogout }) => {
         <li><button className="profile-menu-item" onClick={() => handleNav('/profile')}><span>⚙️</span> Settings</button></li>
         <li><button className="profile-menu-item"><span>🔔</span> Notifications</button></li>
         <li><button className="profile-menu-item"><span>🛡️</span> Security Center</button></li>
-        <li><button className="profile-menu-item danger" onClick={onLogout}><span>🚪</span> Logout</button></li>
+        {!demoMode && <li><button className="profile-menu-item danger" onClick={onLogout}><span>🚪</span> Logout</button></li>}
       </ul>
       <div className="profile-panel-footer">
         <span className="badge-encrypted">🔒 End-to-End Encrypted</span>

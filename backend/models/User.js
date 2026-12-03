@@ -26,6 +26,10 @@ const userSchema = new mongoose.Schema({
   hasSetIncome: {
     type: Boolean,
     default: false
+  },
+  isDemo: {
+    type: Boolean,
+    default: false
   }
 }, { timestamps: true });
 
