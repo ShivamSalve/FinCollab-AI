@@ -51,7 +51,7 @@ const Sidebar = ({ user }) => {
         status: 'pending'
       };
 
-      await axios.post('http://localhost:5000/api/transactions', newTx);
+      await axios.post('/api/transactions', newTx);
       setQuickAmount('');
       setQuickCategory('');
       setQuickOpen(false);

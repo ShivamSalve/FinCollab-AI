@@ -9,7 +9,7 @@ const UpdateIncomeModal = ({ onClose, user, setUser }) => {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await axios.put('http://localhost:5000/api/auth/income', {
+      const res = await axios.put('/api/auth/income', {
         userId: user.id || user._id,
         income: parseFloat(income)
       });

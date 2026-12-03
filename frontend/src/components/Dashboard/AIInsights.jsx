@@ -8,7 +8,7 @@ const AIInsights = ({ transactions, budgets }) => {
   const fetchAITips = async () => {
     setLoading(true);
     try {
-      const response = await axios.post('http://127.0.0.1:5000/api/ai/generate-tips', {
+      const response = await axios.post('/api/ai/generate-tips', {
         transactions,
         budgets
       });

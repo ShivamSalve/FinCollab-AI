@@ -47,7 +47,7 @@ const AddExpenseModal = ({ onClose }) => {
         status: 'pending'
       };
 
-      await axios.post('http://localhost:5000/api/transactions', newTx);
+      await axios.post('/api/transactions', newTx);
       onClose();
       // In a real app, I'd trigger a reload of transactions
       window.location.reload(); 

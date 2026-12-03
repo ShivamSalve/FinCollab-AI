@@ -12,7 +12,7 @@ const useTransactions = () => {
       const user = JSON.parse(storedUser);
       const userId = user.id || user._id;
 
-      const res = await axios.get(`http://localhost:5000/api/transactions?userId=${userId}`);
+      const res = await axios.get(`/api/transactions?userId=${userId}`);
       setTransactions(res.data);
     } catch (err) {
       console.error('Error fetching transactions:', err);

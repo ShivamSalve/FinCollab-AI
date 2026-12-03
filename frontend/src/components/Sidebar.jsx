@@ -26,7 +26,7 @@ const Sidebar = ({ user }) => {
     try {
       const ticker = quickAmount.toUpperCase();
       const shares = parseInt(quickCategory, 10) || 10;
-      await axios.post('http://localhost:5000/api/fincollab/paper-order', {
+      await axios.post('/api/fincollab/paper-order', {
         ticker,
         shares,
         action: 'BUY'

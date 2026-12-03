@@ -16,7 +16,7 @@ const Profile = ({ user, setUser }) => {
 
   const handleSave = async () => {
     try {
-      const res = await axios.put('http://localhost:5000/api/auth/profile', {
+      const res = await axios.put('/api/auth/profile', {
         userId: user.id || user._id,
         name,
         email

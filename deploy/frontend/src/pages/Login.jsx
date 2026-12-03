@@ -17,7 +17,7 @@ const Login = ({ setUser }) => {
     const payload = isLogin ? { email, password } : { name, email, password };
 
     try {
-      const res = await axios.post(`http://localhost:5000/api/auth${endpoint}`, payload);
+      const res = await axios.post(`/api/auth${endpoint}`, payload);
       if (res.data.token) {
         localStorage.setItem('axia_token', res.data.token);
         localStorage.setItem('axia_user', JSON.stringify(res.data.user));

@@ -14,7 +14,7 @@ const TransactionFeed = ({ transactions }) => {
       const user = JSON.parse(storedUser);
       const userId = user.id || user._id;
 
-      await axios.delete(`http://localhost:5000/api/transactions/${id}?userId=${userId}`);
+      await axios.delete(`/api/transactions/${id}?userId=${userId}`);
       // Fire custom event to refresh transactions in all components
       window.dispatchEvent(new Event('axia:transactions-updated'));
     } catch (err) {
