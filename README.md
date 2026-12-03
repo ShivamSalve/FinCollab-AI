@@ -1,104 +1,157 @@
-# Axia Finance 🚀
+# FinCollab AI 🚀
+### Multi-Agent AI-Powered Paper Trading Simulator
 
-Axia Finance is a premium, AI-powered financial dashboard designed to help users track their spending, manage budgets, and visualize investments with a modern, glassmorphism-inspired UI. It leverages AI for category hinting and dynamic financial insights to promote better financial discipline.
+FinCollab AI is an intelligent, multi-agent financial paper trading simulator designed to analyze financial markets, generate trading strategies, and support investment decision-making through collaborative AI agents.
 
-![Axia Finance Banner](https://img.shields.io/badge/Axia-Finance-blue?style=for-the-badge&logo=appveyor)
-![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge)
+The platform uses a multi-agent architecture in which specialized AI agents collaborate to analyze market conditions, evaluate financial data, assess risks, and generate trading recommendations. It aims to demonstrate how Large Language Models (LLMs), agent collaboration, and memory-based reasoning can improve automated financial analysis.
 
-## ✨ Generative AI Features
+![Project](https://img.shields.io/badge/Project-FinCollab%20AI-blue?style=for-the-badge)
+![AI](https://img.shields.io/badge/AI-Multi--Agent-purple?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Development-brightgreen?style=for-the-badge)
 
-### 🤖 AxiaBot: Intelligent Financial Assistant
-- **Context-Aware Chat**: Talk to an AI that knows your balance, spending habits, and top categories.
-- **Financial Advisory**: Get real-time advice on investments, budgeting, and savings strategies.
-- **Powered by Llama 3**: High-performance natural language processing via Groq SDK.
+## ✨ Key Features
 
-### ✦ AI-Generated Insights
-- **Personalized Tips**: One-click generation of savings strategies based on your actual transaction history.
-- **Smart Categorization**: AI automatically predicts and fills the category when you type an expense description.
-- **Dynamic Risk Simulation**: AI-driven investment forecasts based on market risk profiles.
+### 🤖 Multi-Agent Financial Analysis
+- **Collaborative AI Agents:** Multiple specialized agents work together to analyze financial information.
+- **Market Analysis:** Evaluates market trends and financial indicators.
+- **Trading Strategy Generation:** Generates trading decisions based on collected financial insights.
+- **Risk Assessment:** Evaluates potential risks before generating trading recommendations.
 
-## 🛠️ Tech Stack
+### 🧠 Generative AI Integration
+- **LLM-Powered Reasoning:** Uses Large Language Models for financial analysis and decision support.
+- **Agent Communication:** Enables agents to exchange information and coordinate their analysis.
+- **Memory-Based Context:** Maintains relevant information to support consistent decision-making.
+- **Explainable Decisions:** Provides reasoning and supporting information behind generated recommendations.
 
-### Frontend
-- **HTML5 & Vanilla JavaScript**: Core structure and logic.
-- **Vanilla CSS3**: Modern UI with **Glassmorphism**, Custom Properties, and responsive layouts.
-- **Chart.js**: High-performance financial data visualization.
+### 📊 Paper Trading Simulation
+- Simulates trading activities without using real money.
+- Evaluates trading strategies using financial performance metrics.
+- Tracks portfolio performance and trading decisions.
+- Supports comparative analysis of different trading approaches.
+
+## 🛠️ Technology Stack
+
+### Artificial Intelligence
+- Large Language Models (LLMs)
+- Multi-Agent AI Architecture
+- Agent Collaboration and Coordination
+- Memory-Augmented Reasoning
+- LangChain / LangGraph (where implemented)
 
 ### Backend
-- **Node.js & Express**: Scalable backend API.
-- **Groq SDK**: Integration with **Llama 3 (8B/70B)** for generative text and analysis.
-- **MongoDB Atlas**: Cloud-hosted NoSQL database for secure data storage.
-- **JWT Authentication**: Secure user sessions and data protection.
+- Python
+- AI Agent Frameworks
+- Financial Data Processing
+- API Integration
 
+### Data Analysis and Evaluation
+- Pandas
+- NumPy
+- Financial Performance Metrics
+- Matplotlib
+
+## 🏗️ System Architecture
+
+The FinCollab AI framework consists of multiple specialized agents that collaborate to perform financial analysis and trading-related tasks.
+
+The system follows a collaborative workflow:
+
+1. Collect financial and market information.
+2. Analyze the collected information using specialized AI agents.
+3. Exchange insights between agents.
+4. Evaluate trading opportunities and associated risks.
+5. Generate trading recommendations.
+6. Simulate paper trading decisions.
+7. Evaluate performance using financial metrics.
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (v14 or higher)
-- [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) account
-- [Groq API Key](https://wow.groq.com/)
 
-### Installation & Setup
+- Python 3.10 or higher
+- Git
+- Required API keys (depending on configured LLM and data providers)
 
-1. **Clone the Repository**
-   ```bash
-   git clone https://github.com/Amritaa10/FSD-mini-project.git
-   cd FSD-mini-project
-   ```
+### Installation
 
-2. **Backend Setup**
-   - Navigate to the `backend` folder:
-     ```bash
-     cd backend
-     ```
-   - Install dependencies:
-     ```bash
-     npm install
-     ```
-   - Create a `.env` file in the `backend` directory (or edit the existing one) and add your credentials:
-     ```env
-     MONGO_URI=your_mongodb_connection_string
-     PORT=5000
-     GROQ_API_KEY=your_groq_api_key
-     ```
-   - Start the backend server:
-     ```bash
-     npm start
-     ```
+**1. Clone the repository**
 
-3. **Frontend Setup**
-   - Simply open `index.html` in your browser (or use a Live Server extension in VS Code).
-   - Ensure the backend is running on `http://localhost:5000` to enable data syncing.
+```bash
+git clone https://github.com/Virendra2802/Gen-AI-Capstone-.git
+cd Gen-AI-Capstone-
+```
 
-## 📱 User Interface
-Axia Finance features a premium dark theme with:
-- **Glassmorphism**: Translucent panels with subtle blur effects.
-- **Micro-animations**: Smooth transitions and hover effects.
-- **Responsive Design**: Optimized for various screen sizes.
+**2. Create a virtual environment**
 
-## 🤝 Contributing
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+```bash
+python -m venv venv
+```
 
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+**3. Activate the environment**
+
+Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+Linux / macOS:
+
+```bash
+source venv/bin/activate
+```
+
+**4. Install dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**5. Configure environment variables**
+
+Create a `.env` file in the project root and add the API credentials required by your implementation.
+
+```env
+GROQ_API_KEY=your_api_key
+```
+
+**6. Run the application**
+
+Run the appropriate entry-point script for your project. For example:
+
+```bash
+python main.py
+```
+
+*Note: Update the installation and execution commands according to the actual files in your repository.*
+
+## 📈 Performance Evaluation
+
+The framework can be evaluated using the following financial and AI performance metrics:
+
+- Cumulative Return
+- Annualized Return
+- Sharpe Ratio
+- Maximum Drawdown
+- Directional Accuracy
+- F1-Score
+- Decision Latency
+- Token Consumption and Cost
+
+These metrics help assess the financial performance, reliability, and efficiency of the multi-agent framework.
+
+## 🎯 Project Objective
+
+The primary objective of FinCollab AI is to explore the application of collaborative AI agents in financial analysis and paper trading. By combining LLM-based reasoning, agent coordination, and performance evaluation, the framework demonstrates the potential of multi-agent systems in intelligent financial decision support.
+
+## 🤝 Contributors
+
+Developed as an AI-based academic capstone and research project.
+
+## 📜 Disclaimer
+
+FinCollab AI is an educational and research-oriented paper trading simulator. It does not execute real financial transactions and does not provide guaranteed investment returns.
 
 ---
-*Developed as part of the FSD Mini Project.*
 
-## Reproducing Results for Academic Research
-
-To reproduce the exact ablation study and backtest results presented in the paper, follow these steps:
-
-1. **Configure Environment:** Ensure you have your GROQ_API_KEY set in ackend/.env.
-2. **Run the Backtester:**
-   \\\ash
-   cd backend
-   node smoke_test.js
-   \\\
-3. **Analyze Results:** The engine will automatically generate the baseline and ablation scenarios (e.g., \ull_system\, \
-o_supervisor\, \
-o_rag\, \single_agent\). The deterministic LLM cache ensures that runs are cheap and reproducible. 
-4. **Data Exports:** The generated CSV and JSON metrics for each scenario will be saved directly into \ackend/data/runs/\. 
+**Developed as part of the Gen-AI Capstone Project.**
