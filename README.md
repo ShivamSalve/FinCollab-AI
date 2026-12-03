@@ -31,24 +31,11 @@ The platform uses a multi-agent architecture in which specialized AI agents coll
 
 ## 🛠️ Technology Stack
 
-### Artificial Intelligence
-- Large Language Models (LLMs)
-- Multi-Agent AI Architecture
-- Agent Collaboration and Coordination
-- Memory-Augmented Reasoning
-- LangChain / LangGraph (where implemented)
-
-### Backend
-- Python
-- AI Agent Frameworks
-- Financial Data Processing
-- API Integration
-
-### Data Analysis and Evaluation
-- Pandas
-- NumPy
-- Financial Performance Metrics
-- Matplotlib
+### Application
+- React and Vite frontend
+- Node.js and Express backend
+- MongoDB persistence
+- Multi-agent evaluation packages managed with pnpm
 
 ## 🏗️ System Architecture
 
@@ -68,62 +55,57 @@ The system follows a collaborative workflow:
 
 ### Prerequisites
 
-- Python 3.10 or higher
-- Git
-- Required API keys (depending on configured LLM and data providers)
+- Node.js 22 or newer and npm
+- Corepack (included with supported Node.js distributions) for pnpm
+- A MongoDB instance and its connection URI
+- On Windows, Visual Studio Build Tools with the **Desktop development with C++** workload to build `better-sqlite3` if a prebuilt binary is unavailable
+- A Groq API key for LLM-powered features (optional for the rest of the app)
 
 ### Installation
 
-**1. Clone the repository**
+Install the workspace and application dependencies from the repository root:
 
-```bash
-git clone https://github.com/Virendra2802/Gen-AI-Capstone-.git
-cd Gen-AI-Capstone-
+```powershell
+corepack pnpm install --frozen-lockfile
+Set-Location backend
+npm ci
+Set-Location ..\frontend
+npm ci
 ```
 
-**2. Create a virtual environment**
+Configure the backend environment:
 
-```bash
-python -m venv venv
+```powershell
+Set-Location ..\backend
+Copy-Item .env.example .env
 ```
 
-**3. Activate the environment**
+Edit `backend/.env` and set `MONGO_URI` to your MongoDB connection string and `JWT_SECRET` to a private, randomly generated value. Set `GROQ_API_KEY` if you want to use LLM-powered features. Do not commit `.env` or real credentials.
 
-Windows:
+Run the backend and frontend in separate terminals:
 
-```bash
-venv\Scripts\activate
+```powershell
+# Terminal 1
+Set-Location backend
+npm start
 ```
 
-Linux / macOS:
-
-```bash
-source venv/bin/activate
+```powershell
+# Terminal 2
+Set-Location frontend
+npm run dev
 ```
 
-**4. Install dependencies**
+The Vite development server proxies `/api` requests to the backend on port `5000`.
 
-```bash
-pip install -r requirements.txt
+Run the workspace tests and type-check from the repository root:
+
+```powershell
+corepack pnpm test
+corepack pnpm typecheck
 ```
 
-**5. Configure environment variables**
-
-Create a `.env` file in the project root and add the API credentials required by your implementation.
-
-```env
-GROQ_API_KEY=your_api_key
-```
-
-**6. Run the application**
-
-Run the appropriate entry-point script for your project. For example:
-
-```bash
-python main.py
-```
-
-*Note: Update the installation and execution commands according to the actual files in your repository.*
+Build the frontend with `npm run build` from `frontend`.
 
 ## 📈 Performance Evaluation
 
