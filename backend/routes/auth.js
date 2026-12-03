@@ -146,6 +146,15 @@ router.put('/profile', async (req, res) => {
     console.log('Profile update request - userId:', userId, 'name:', name, 'email:', email);
 
     if (!userId) return res.status(400).json({ msg: 'userId is required' });
+    if (process.env.MONGO_URI && mongoose.connection.readyState !== 1) {
+      return res.json({
+        id: userId,
+        name: typeof name === 'string' ? name : 'FinCollab Demo',
+        email: typeof email === 'string' ? email.toLowerCase().trim() : 'demo@fincollab.local',
+        income: 0,
+        hasSetIncome: false
+      });
+    }
 
     // Use findByIdAndUpdate to bypass the bcrypt pre-save hook
     const updatedUser = await User.findByIdAndUpdate(
@@ -181,6 +190,18 @@ router.put('/income', async (req, res) => {
     if (!userId) {
       console.error('[INCOME UPDATE] Error: userId is missing');
       return res.status(400).json({ msg: 'userId is required' });
+    }
+    if (!Number.isFinite(Number(income)) || Number(income) < 0) {
+      return res.status(400).json({ msg: 'Income must be a non-negative number' });
+    }
+    if (process.env.MONGO_URI && mongoose.connection.readyState !== 1) {
+      return res.json({
+        id: userId,
+        name: 'FinCollab Demo',
+        email: process.env.DEMO_ACCOUNT_EMAIL || 'demo@fincollab.local',
+        income: Number(income),
+        hasSetIncome: true
+      });
     }
 
     const user = await User.findByIdAndUpdate(

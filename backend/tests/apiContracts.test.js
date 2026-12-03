@@ -155,6 +155,30 @@ test('demo session is disabled outside Vercel unless explicitly enabled', async 
   }
 });
 
+test('income update succeeds while the demo database is disconnected', async () => {
+  const originalMongoUri = process.env.MONGO_URI;
+  process.env.MONGO_URI = 'mongodb://127.0.0.1:27017/disconnected-test';
+
+  try {
+    const response = await fetch(`${baseUrl}/api/auth/income`, {
+      method: 'PUT',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        userId: '000000000000000000000001',
+        income: 40000
+      })
+    });
+    const payload = await response.json();
+
+    assert.equal(response.status, 200);
+    assert.equal(payload.income, 40000);
+    assert.equal(payload.hasSetIncome, true);
+  } finally {
+    if (originalMongoUri === undefined) delete process.env.MONGO_URI;
+    else process.env.MONGO_URI = originalMongoUri;
+  }
+});
+
 test('demo session creates and returns the shared demo user', async () => {
   const originalDemoMode = process.env.DEMO_MODE;
   const originalVercel = process.env.VERCEL;
