@@ -5,11 +5,11 @@
       "root": "backend",
       "framework": "express"
     },
-    "backend-2": {
+    "backend-deploy": {
       "root": "deploy/backend",
       "framework": "express"
     },
-    "frontend-2": {
+    "frontend-deploy": {
       "root": "deploy/frontend",
       "framework": "vite"
     },
