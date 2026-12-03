@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
 const crypto = require('node:crypto');
+const mongoose = require('mongoose');
 const User = require('../models/User');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'axia_finance_secret_key_2026';
@@ -12,6 +13,25 @@ router.post('/demo', async (req, res) => {
   }
 
   const email = (process.env.DEMO_ACCOUNT_EMAIL || 'demo@fincollab.local').trim().toLowerCase();
+  const demoUserId = '000000000000000000000001';
+
+  const returnOfflineDemo = () => {
+    const token = jwt.sign({ id: demoUserId, demo: true }, JWT_SECRET, { expiresIn: '7d' });
+    res.json({
+      token,
+      user: {
+        id: demoUserId,
+        name: 'FinCollab Demo',
+        email,
+        income: 0,
+        hasSetIncome: false
+      }
+    });
+  };
+
+  if (process.env.MONGO_URI && mongoose.connection.readyState !== 1) {
+    return returnOfflineDemo();
+  }
 
   try {
     let user = await User.findOne({ isDemo: true });
@@ -51,7 +71,7 @@ router.post('/demo', async (req, res) => {
     });
   } catch (error) {
     console.error('Demo session creation failed:', error.message);
-    res.status(503).json({ msg: 'Demo session is unavailable. Check the backend database connection.' });
+    return returnOfflineDemo();
   }
 });
 

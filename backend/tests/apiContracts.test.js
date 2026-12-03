@@ -159,6 +159,7 @@ test('demo session creates and returns the shared demo user', async () => {
   const originalDemoMode = process.env.DEMO_MODE;
   const originalVercel = process.env.VERCEL;
   const originalDemoEmail = process.env.DEMO_ACCOUNT_EMAIL;
+  const originalMongoUri = process.env.MONGO_URI;
   const originalFindOne = User.findOne;
   const originalSave = User.prototype.save;
   const demoUser = {
@@ -172,6 +173,7 @@ test('demo session creates and returns the shared demo user', async () => {
   let lookupCount = 0;
   process.env.DEMO_MODE = 'true';
   delete process.env.VERCEL;
+  delete process.env.MONGO_URI;
   process.env.DEMO_ACCOUNT_EMAIL = demoUser.email;
   User.findOne = async () => {
     lookupCount += 1;
@@ -208,5 +210,7 @@ test('demo session creates and returns the shared demo user', async () => {
     else process.env.VERCEL = originalVercel;
     if (originalDemoEmail === undefined) delete process.env.DEMO_ACCOUNT_EMAIL;
     else process.env.DEMO_ACCOUNT_EMAIL = originalDemoEmail;
+    if (originalMongoUri === undefined) delete process.env.MONGO_URI;
+    else process.env.MONGO_URI = originalMongoUri;
   }
 });

@@ -1,9 +1,79 @@
 const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
+const crypto = require('node:crypto');
+const mongoose = require('mongoose');
 const User = require('../models/User');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'axia_finance_secret_key_2026';
+
+router.post('/demo', async (req, res) => {
+  if (process.env.VERCEL !== '1' && process.env.DEMO_MODE !== 'true') {
+    return res.status(404).json({ msg: 'Demo sessions are not enabled' });
+  }
+
+  const email = (process.env.DEMO_ACCOUNT_EMAIL || 'demo@fincollab.local').trim().toLowerCase();
+  const demoUserId = '000000000000000000000001';
+
+  const returnOfflineDemo = () => {
+    const token = jwt.sign({ id: demoUserId, demo: true }, JWT_SECRET, { expiresIn: '7d' });
+    res.json({
+      token,
+      user: {
+        id: demoUserId,
+        name: 'FinCollab Demo',
+        email,
+        income: 0,
+        hasSetIncome: false
+      }
+    });
+  };
+
+  if (process.env.MONGO_URI && mongoose.connection.readyState !== 1) {
+    return returnOfflineDemo();
+  }
+
+  try {
+    let user = await User.findOne({ isDemo: true });
+    if (!user) {
+      user = await User.findOne({ email });
+      if (user) {
+        user.isDemo = true;
+        await user.save();
+      }
+    }
+
+    if (!user) {
+      try {
+        user = await new User({
+          name: 'FinCollab Demo',
+          email,
+          password: crypto.randomBytes(32).toString('hex'),
+          isDemo: true
+        }).save();
+      } catch (error) {
+        if (error.code !== 11000) throw error;
+        user = await User.findOne({ isDemo: true });
+        if (!user) throw error;
+      }
+    }
+
+    const token = jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn: '7d' });
+    res.json({
+      token,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        income: user.income,
+        hasSetIncome: user.hasSetIncome
+      }
+    });
+  } catch (error) {
+    console.error('Demo session creation failed:', error.message);
+    return returnOfflineDemo();
+  }
+});
 
 // @route   POST /api/auth/register
 // @desc    Register a new user

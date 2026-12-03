@@ -25,10 +25,16 @@ app.get('/', (req, res) => {
 });
 
 // Connect to MongoDB
-// Just connect with no options
-mongoose.connect(process.env.MONGO_URI)
-.then(() => console.log('MongoDB Connected successfully to Axia Finance Database ✦'))
-.catch(err => console.error('MongoDB connection error:', err));
+if (process.env.MONGO_URI) {
+  mongoose.set('bufferCommands', false);
+  mongoose.connect(process.env.MONGO_URI, {
+    serverSelectionTimeoutMS: 10000
+  })
+  .then(() => console.log('MongoDB Connected successfully to Axia Finance Database ✦'))
+  .catch(err => console.error('MongoDB connection error:', err.message));
+} else {
+  console.warn('MONGO_URI is not configured; database-backed features will be unavailable');
+}
 
 // Define Routes
 app.use('/api/auth', require('./routes/auth'));
