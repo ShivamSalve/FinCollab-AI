@@ -1,0 +1,22 @@
+{
+  "key": "9980162398848aff2dc67c9cf2bb2252315f87f2d9210ded3aa5e2675ea560f3",
+  "agent": "Scenario",
+  "ticker": "MSFT",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "PASS_COUNT: 2  \nVERDICT: BUY  \nANALYSIS: MSFT’s beta of 1.15 amplifies the projected impacts, yet the stock still limits losses to about –3.7% under a rate spike and gains roughly +16% from a tech‑capex surge, passing two of the three stress tests. Only the stagflation supply shock pushes the adjusted loss beyond a typical resilience threshold (≈‑5%), so overall the company appears robust enough to merit a BUY recommendation.",
+  "usage": {
+    "queue_time": 1.9674737329999998,
+    "prompt_tokens": 212,
+    "prompt_time": 0.164832249,
+    "completion_tokens": 425,
+    "completion_time": 0.90276994,
+    "total_tokens": 637,
+    "total_time": 1.067602189,
+    "completion_tokens_details": {
+      "reasoning_tokens": 313
+    }
+  }
+}

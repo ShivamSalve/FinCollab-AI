@@ -3,117 +3,154 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Axia Finance | AI-Powered Finance Dashboard</title>
-  <meta name="description" content="Axia Finance — Your AI-powered personal finance dashboard. Track budgets, investments, and get smart financial insights in real time." />
+  <title>FinCollab AI | Multi-Agent Financial Decision-Support</title>
+  <meta name="description" content="FinCollab AI — Multi-Agent Financial Decision-Support & Consensus Platform. Planner/Coordinator, four active specialist agents, RAG Evidence Grounding, and Supervisor Verifier Layer." />
+  <script>
+    (() => {
+      const savedTheme = localStorage.getItem('fincollab-color-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-<!-- ONBOARDING MODAL -->
-<div id="onboardingModal" class="modal-overlay" role="dialog" aria-modal="true" style="display:none;z-index:9999;">
-  <div class="modal-box glassmorphism" style="max-width:480px;text-align:center;">
-    <div class="modal-logo" style="font-size:40px;margin-bottom:20px;">✦</div>
-    <h2 class="modal-title" style="font-size:24px;margin-bottom:10px;">Welcome to Axia!</h2>
-    <p style="color:var(--text-secondary);margin-bottom:24px;">Let's get your dashboard ready. What is your current bank balance?</p>
-    <form id="onboardingForm">
-      <div class="form-group" style="text-align:left;">
-        <label>Initial Balance (₹)</label>
-        <div class="input-wrapper">
-          <span class="input-prefix">₹</span>
-          <input type="number" id="initBalance" placeholder="50000" min="0" required style="width:100%;" />
+<!-- NEW QUERY MODAL -->
+<div id="newQueryModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="New Decision Query Modal" style="display:none;z-index:9999;">
+  <div class="modal-box glassmorphism" style="max-width:580px;">
+    <div class="modal-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:22px;">🔍</span>
+        <div>
+          <h2 class="modal-title">New Multi-Agent Query</h2>
+          <div style="font-size:12px; color:var(--text-muted);">Decomposed by Planner &amp; routed across four active specialist agents</div>
         </div>
       </div>
-      <div class="form-group" style="text-align:left; margin-top:16px;">
-        <label>Monthly Budget (₹)</label>
+      <button id="closeQueryModal" class="modal-close" aria-label="Close modal">✕</button>
+    </div>
+    <form id="modalQueryForm" class="expense-form" autocomplete="off" style="margin-top:16px;">
+      <div class="form-group">
+        <label for="modalQueryInput">Asset Ticker or Financial Query</label>
         <div class="input-wrapper">
-          <span class="input-prefix">₹</span>
-          <input type="number" id="initBudget" placeholder="25000" min="0" required style="width:100%;" />
+          <input type="text" id="modalQueryInput" placeholder="e.g. NVDA, AAPL, or 'Should I buy MSFT for 1 year?'" required style="width:100%; font-size:14px;" />
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="form-group">
+          <label>Investment Horizon</label>
+          <select id="modalHorizon" class="form-input" style="background:var(--bg-input);">
+            <option value="1-3 Months">⚡ Short-term (1-3 Months)</option>
+            <option value="6-12 Months" selected>📊 Medium-term (6-12 Months)</option>
+            <option value="2-5 Years">💎 Long-term (2-5 Years)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Risk Tolerance</label>
+          <select id="modalRisk" class="form-input" style="background:var(--bg-input);">
+            <option value="Conservative">🛡️ Conservative</option>
+            <option value="Moderate" selected>⚖️ Moderate</option>
+            <option value="Aggressive">🚀 Aggressive</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Primary Investment Objective</label>
+        <select id="modalGoals" class="form-input" style="background:var(--bg-input);">
+          <option value="Capital Growth" selected>📈 Long-term Capital Growth</option>
+          <option value="Dividend Yield">💰 High Dividend Yield &amp; Income</option>
+          <option value="Capital Preservation">🛡️ Capital Preservation &amp; Hedging</option>
+        </select>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px;">
+        <span class="academic-badge">Academic Paper-Trading Only</span>
+        <button type="submit" class="btn-primary" id="btnSubmitModalQuery">
+          <span>Run Multi-Agent Analysis →</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- PAPER ORDER MODAL -->
+<div id="paperOrderModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Paper Order Modal" style="display:none;z-index:9999;">
+  <div class="modal-box glassmorphism" style="max-width:480px;">
+    <div class="modal-header">
+      <h2 class="modal-title">⚡ Simulated Paper Order</h2>
+      <button id="closeOrderModal" class="modal-close" aria-label="Close modal">✕</button>
+    </div>
+    <p style="color:var(--text-secondary); margin-bottom:18px; font-size:13px;">Execute a virtual paper trade based on FinCollab AI consensus recommendations (zero real money).</p>
+    <form id="paperOrderForm" class="expense-form" autocomplete="off">
+      <div class="form-group">
+        <label>Action</label>
+        <div style="display:flex; gap:12px;">
+          <button type="button" class="btn-opt active" id="orderBuyBtn" style="flex:1; padding:10px; font-weight:700;">BUY (Paper)</button>
+          <button type="button" class="btn-opt" id="orderSellBtn" style="flex:1; padding:10px; font-weight:700;">SELL (Paper)</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="orderTicker">Ticker Symbol</label>
+        <input type="text" id="orderTicker" class="form-input" placeholder="e.g. NVDA" required uppercase style="background:var(--bg-input);" />
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="form-group">
+          <label for="orderShares">Shares Count</label>
+          <input type="number" id="orderShares" class="form-input" placeholder="10" min="1" required style="background:var(--bg-input);" />
+        </div>
+        <div class="form-group">
+          <label for="orderPrice">Estimated Price ($)</label>
+          <input type="number" id="orderPrice" class="form-input" placeholder="130.00" step="0.01" min="0.01" required style="background:var(--bg-input);" />
         </div>
       </div>
       <button type="submit" class="btn-primary w-full" style="margin-top:20px;">
-        <span>Start My Journey</span>
+        <span>Confirm Paper Trade →</span>
       </button>
     </form>
   </div>
 </div>
 
-<!-- SET BUDGETS MODAL -->
-<div id="setBudgetsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Set Budgets Modal">
+<!-- INGEST DOCUMENT MODAL (RAG) -->
+<div id="ingestDocModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Ingest Document Modal" style="display:none;z-index:9999;">
   <div class="modal-box glassmorphism" style="max-width:520px;">
     <div class="modal-header">
-      <h2 class="modal-title">📊 Set Monthly Budgets</h2>
-      <button id="closeBudgetsModal" class="modal-close" aria-label="Close modal">✕</button>
+      <h2 class="modal-title">📚 Ingest Financial Document into RAG</h2>
+      <button id="closeIngestModal" class="modal-close" aria-label="Close modal">✕</button>
     </div>
-    <form id="setBudgetsForm" class="expense-form" autocomplete="off">
-      <p style="color:var(--text-secondary); margin-bottom:15px; font-size:14px;">Define exact limits for each category. These power your insights.</p>
-      
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom: 24px;">
-        <div class="form-group"><label>🛒 Groceries</label><input class="form-input" type="number" id="bud-groceries" placeholder="0" min="0"></div>
-        <div class="form-group"><label>🏠 Rent & Housing</label><input class="form-input" type="number" id="bud-rent" placeholder="0" min="0"></div>
-        <div class="form-group"><label>🎬 Entertainment</label><input class="form-input" type="number" id="bud-entertainment" placeholder="0" min="0"></div>
-        <div class="form-group"><label>🍽️ Dining Out</label><input class="form-input" type="number" id="bud-dining" placeholder="0" min="0"></div>
-        <div class="form-group"><label>🚗 Transport</label><input class="form-input" type="number" id="bud-transport" placeholder="0" min="0"></div>
-        <div class="form-group"><label>💊 Health & Fitness</label><input class="form-input" type="number" id="bud-health" placeholder="0" min="0"></div>
-        <div class="form-group"><label>⚡ Utilities</label><input class="form-input" type="number" id="bud-utilities" placeholder="0" min="0"></div>
-        <div class="form-group"><label>🛍️ Shopping</label><input class="form-input" type="number" id="bud-shopping" placeholder="0" min="0"></div>
-      </div>
-      <button type="submit" class="btn-primary w-full">Save Specific Budgets →</button>
-    </form>
-  </div>
-</div>
-
-<!-- ADD EXPENSE MODAL -->
-<div id="addExpenseModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Add Expense Modal">
-  <div class="modal-box glassmorphism">
-    <div class="modal-header">
-      <h2 class="modal-title">➕ Add Expense</h2>
-      <button id="closeModal" class="modal-close" aria-label="Close modal">✕</button>
-    </div>
-    <form id="addExpenseForm" class="expense-form" autocomplete="off">
+    <form id="ingestDocForm" class="expense-form" autocomplete="off" style="margin-top:14px;">
       <div class="form-group">
-        <label for="expAmount">Amount (₹)</label>
-        <div class="input-wrapper">
-          <span class="input-prefix">₹</span>
-          <input type="number" id="expAmount" name="expAmount" placeholder="0.00" min="0" step="0.01" required />
+        <label for="docTitle">Document Title</label>
+        <input type="text" id="docTitle" class="form-input" placeholder="e.g. Tesla 2026 Q1 10-Q Quarterly Filing" required style="background:var(--bg-input);" />
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="form-group">
+          <label for="docTicker">Ticker / Scope</label>
+          <input type="text" id="docTicker" class="form-input" placeholder="e.g. TSLA or MACRO" required style="background:var(--bg-input);" />
         </div>
-      </div>
-      <div class="form-group">
-        <label for="expCategory">Category <span class="ai-badge">✦ AI-Predictive</span></label>
-        <div class="input-wrapper select-wrapper">
-          <select id="expCategory" name="expCategory" required>
-            <option value="">Select category…</option>
-            <option value="groceries">🛒 Groceries</option>
-            <option value="rent">🏠 Rent & Housing</option>
-            <option value="entertainment">🎬 Entertainment</option>
-            <option value="dining">🍽️ Dining Out</option>
-            <option value="transport">🚗 Transport</option>
-            <option value="health">💊 Health & Fitness</option>
-            <option value="shopping">🛍️ Shopping</option>
-            <option value="utilities">⚡ Utilities</option>
-            <option value="investment">📈 Investment</option>
+        <div class="form-group">
+          <label for="docType">Document Type</label>
+          <select id="docType" class="form-input" style="background:var(--bg-input);">
+            <option value="SEC 10-K Filing">SEC 10-K Filing</option>
+            <option value="SEC 10-Q Filing">SEC 10-Q Filing</option>
+            <option value="Earnings Transcript">Earnings Transcript</option>
+            <option value="Equity Research">Equity Research</option>
+            <option value="Monetary Policy">Monetary Policy Statement</option>
           </select>
-          <span class="ai-predict-indicator" id="aiCategoryHint"></span>
         </div>
       </div>
       <div class="form-group">
-        <label for="expDesc">Description</label>
-        <input type="text" id="expDesc" name="expDesc" placeholder="e.g. Starbucks Coffee" />
+        <label for="docSummary">Executive Summary / Abstract</label>
+        <textarea id="docSummary" class="form-input" rows="3" placeholder="Key disclosures, guidance, or valuation assumptions to vectorize..." style="background:var(--bg-input);"></textarea>
       </div>
-      <div class="form-group">
-        <label for="expDate">Date</label>
-        <input type="date" id="expDate" name="expDate" required />
-      </div>
-      <div class="form-group">
-        <label for="expNote">Note (optional)</label>
-        <textarea id="expNote" name="expNote" rows="2" placeholder="Any note about this expense…"></textarea>
-      </div>
-      <button type="submit" class="btn-primary w-full" id="submitExpense">
-        <span>Save Expense</span>
-        <span class="btn-icon">→</span>
+      <button type="submit" class="btn-primary w-full" style="margin-top:16px;">
+        <span>Vectorize &amp; Ingest Document →</span>
       </button>
     </form>
   </div>
@@ -122,23 +159,22 @@
 <!-- PROFILE PANEL -->
 <div id="profilePanel" class="profile-panel glassmorphism" role="dialog" aria-label="Profile Panel">
   <div class="profile-panel-header">
-    <div class="profile-avatar-lg">AR</div>
+    <div class="profile-avatar-lg">FC</div>
     <div>
-      <div class="profile-name-lg">Alex R.</div>
-      <div class="profile-email">alex@example.com</div>
+      <div class="profile-name-lg">Demo User</div>
+      <div class="profile-email">demo@fincollab.ai</div>
     </div>
     <button id="closeProfile" class="modal-close" aria-label="Close profile">✕</button>
   </div>
   <hr class="panel-divider" />
   <ul class="profile-menu">
-    <li><button class="profile-menu-item"><span>👤</span> Edit Profile</button></li>
-    <li><button class="profile-menu-item"><span>⚙️</span> Settings</button></li>
-    <li><button class="profile-menu-item"><span>🔔</span> Notifications</button></li>
-    <li><button class="profile-menu-item"><span>🛡️</span> Security Center</button></li>
-    <li><button class="profile-menu-item danger"><span>🚪</span> Logout</button></li>
+    <li><button class="profile-menu-item" id="menuProfilePref"><span>⚙️</span> Personalization &amp; Constraints</button></li>
+    <li><button class="profile-menu-item" id="menuEvaluations"><span>⚖️</span> Backtest Benchmarks</button></li>
+    <li><button class="profile-menu-item" id="menuRAGDocs"><span>📚</span> RAG Document Library</button></li>
+    <li><button class="profile-menu-item danger" id="btnLogout"><span>🚪</span> Logout</button></li>
   </ul>
   <div class="profile-panel-footer">
-    <span class="badge-encrypted">🔒 End-to-End Encrypted</span>
+    <span class="badge-encrypted">🔒 Academic Simulation Environment</span>
   </div>
 </div>
 
@@ -148,74 +184,140 @@
   <!-- LEFT NAV -->
   <aside class="sidebar" id="sidebar" aria-label="Main navigation">
     <div class="sidebar-logo">
-      <div class="logo-icon">A</div>
-      <span class="logo-text">Axia Finance</span>
+      <div class="logo-icon">FC</div>
+      <div style="display:flex; flex-direction:column;">
+        <span class="logo-text">FinCollab AI</span>
+        <span style="font-size:10px; color:var(--text-muted); font-weight:600; letter-spacing:0.5px;">MULTI-AGENT DECISION</span>
+      </div>
     </div>
 
     <nav class="sidebar-nav" aria-label="Primary navigation">
       <ul>
         <li>
           <a href="#" class="nav-item active" id="nav-dashboard" data-page="dashboard" aria-current="page">
-            <span class="nav-icon">⬡</span>
+            <span class="nav-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            </span>
             <span class="nav-label">Dashboard</span>
             <span class="nav-indicator"></span>
           </a>
         </li>
         <li>
-          <a href="#" class="nav-item" id="nav-budgets" data-page="budgets">
-            <span class="nav-icon">📊</span>
-            <span class="nav-label">Budgets</span>
+          <a href="#" class="nav-item" id="nav-query" data-page="query">
+            <span class="nav-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <span class="nav-label">Query / Analyze</span>
           </a>
         </li>
         <li>
-          <a href="#" class="nav-item" id="nav-investments" data-page="investments">
-            <span class="nav-icon">📈</span>
-            <span class="nav-label">Investments</span>
+          <a href="#" class="nav-item" id="nav-portfolio" data-page="portfolio">
+            <span class="nav-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+                <line x1="12" y1="12" x2="12" y2="16"/>
+                <line x1="10" y1="14" x2="14" y2="14"/>
+              </svg>
+            </span>
+            <span class="nav-label">Portfolio (Paper)</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-item" id="nav-agents" data-page="agents">
+            <span class="nav-icon">
+              <!-- Workflow/nodes icon: reads as orchestration, not robot -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+            </span>
+            <span class="nav-label">Agents &amp; Evidence</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-item" id="nav-research" data-page="research">
+            <span class="nav-icon">
+              <!-- Book-open icon: communicates document retrieval correctly -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </span>
+            <span class="nav-label">Research (RAG)</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="nav-item" id="nav-evaluation" data-page="evaluation">
+            <span class="nav-icon">
+              <!-- Bar-chart-2 icon: reads as metrics/backtesting, not legal -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+                <line x1="2" y1="20" x2="22" y2="20"/>
+              </svg>
+            </span>
+            <span class="nav-label">Evaluation</span>
           </a>
         </li>
         <li>
           <a href="#" class="nav-item" id="nav-profile" data-page="profile">
-            <span class="nav-icon">👤</span>
+            <span class="nav-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </span>
             <span class="nav-label">Profile &amp; Settings</span>
           </a>
         </li>
       </ul>
     </nav>
 
+    <!-- Primary Action: New Query -->
     <div class="sidebar-add-btn-wrap">
-      <button class="btn-add-expense" id="openAddExpense" aria-label="Add new expense">
-        <span class="add-icon">➕</span>
-        <span>Add Expense</span>
+      <button class="btn-add-expense" id="openNewQueryBtn" aria-label="Start new financial decision query">
+        <span class="add-icon">✦</span>
+        <span>New Query</span>
       </button>
     </div>
 
-    <!-- Collapsible Quick Add -->
+    <!-- Quick Paper Order Panel -->
     <div class="quick-add-panel" id="quickAddPanel">
       <div class="quick-add-header" id="quickAddToggle">
-        <span>⚡ Quick Add</span>
+        <span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 11-14h-7z"/></svg>Quick Paper Order</span>
         <span class="chevron" id="quickChevron">▾</span>
       </div>
       <div class="quick-add-body" id="quickAddBody">
         <div class="quick-add-row">
-          <input type="number" class="quick-input" placeholder="₹ Amount" id="quickAmount" />
-          <select class="quick-select" id="quickCat">
-            <option value="">Category</option>
-            <option>🛒 Groceries</option>
-            <option>🍽️ Dining</option>
-            <option>🚗 Transport</option>
-            <option>🎬 Entertainment</option>
-          </select>
+          <input type="text" class="quick-input" placeholder="Ticker (NVDA)" id="quickOrderTicker" />
+          <input type="number" class="quick-input" placeholder="Shares" id="quickOrderShares" min="1" />
         </div>
-        <button class="btn-quick-save" id="quickSave">Save →</button>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button class="btn-quick-save" id="quickPaperBuy" style="flex:1; background:var(--accent-green);">Paper Buy</button>
+          <button class="btn-quick-save" id="quickPaperSell" style="flex:1; background:var(--sell);">Paper Sell</button>
+        </div>
       </div>
     </div>
 
     <div class="sidebar-footer">
       <div class="sidebar-user" id="openProfile">
-        <div class="avatar">AR</div>
+        <div class="avatar">FC</div>
         <div class="user-info">
-          <span class="user-name">Alex R.</span>
-          <span class="user-role">Premium Member</span>
+          <span class="user-name">Demo User</span>
+          <span class="user-role">Research / Paper Trader</span>
         </div>
         <span class="chevron-right">›</span>
       </div>
@@ -229,204 +331,201 @@
     <header class="topbar" role="banner">
       <div class="topbar-left">
         <div class="breadcrumb">
-          <span class="breadcrumb-root">Axia Finance</span>
+          <span class="breadcrumb-root">FinCollab AI</span>
           <span class="breadcrumb-sep">/</span>
           <span class="breadcrumb-current" id="breadcrumbCurrent">Dashboard</span>
         </div>
         <div class="topbar-date" id="topbarDate"></div>
+        <span class="topbar-disclaimer">Paper-Trading &middot; Simulation</span>
+        <span class="badge-env demo" style="margin-left: 12px; font-size: 10px; font-weight: 700; background: rgba(234, 179, 8, 0.2); color: #eab308; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(234, 179, 8, 0.4);">DEMO MODE</span>
       </div>
       <div class="topbar-right">
         <div class="search-bar">
-          <span class="search-icon">🔍</span>
-          <input type="text" placeholder="Search transactions, budgets…" class="search-input" id="globalSearch" />
+          <span class="search-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input type="text" placeholder="Search tickers, filings, research..." class="search-input" id="globalSearch" />
         </div>
         <button class="icon-btn bell-btn" id="bellBtn" aria-label="Notifications">
           🔔
           <span class="notification-dot"></span>
         </button>
+        <button class="theme-toggle-btn" id="themeToggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+          <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+          </svg>
+          <span class="theme-toggle-label">Dark mode</span>
+        </button>
         <div class="topbar-profile" id="topbarProfile" role="button" tabindex="0" aria-label="Open profile">
-          <div class="avatar-sm">AR</div>
-          <span class="topbar-name">Alex R.</span>
+          <div class="avatar-sm">FC</div>
+          <span class="topbar-name">Demo User</span>
           <span class="topbar-chevron">▾</span>
         </div>
       </div>
     </header>
 
-    <!-- DASHBOARD PAGE -->
+    <div role="note" aria-label="Research prototype disclaimer" style="padding:8px 18px; color:#713f12; background:#fef3c7; border-bottom:1px solid #f59e0b; font-size:12px; font-weight:600;">
+      Research prototype, not investment advice. Paper-trading simulation only; no real trades are placed.
+    </div>
+
+    <!-- LIVE MARKET TICKER TAPE -->
+    <div class="market-ticker-wrapper">
+      <div class="market-ticker" id="marketTicker">
+        <!-- populated dynamically -->
+        <span style="font-size:12px; color:var(--text-muted); margin-left:10px;">Loading Live Markets...</span>
+      </div>
+    </div>
+
+    <!-- 1. DASHBOARD PAGE -->
     <div class="page-content" id="page-dashboard">
 
-      <!-- ROW 1: Welcome + Balance + Health -->
-      <section class="grid-row row-top" aria-label="Account overview">
+      <!-- ROW 1: Decision Hero + Decision Confidence Gauge + Benchmark Stats -->
+      <section class="grid-row row-top" aria-label="Decision Overview">
 
-        <!-- Welcome & Balance Card -->
-        <div class="card card-welcome glassmorphism" id="welcomeCard">
+        <!-- Final Decision Panel (Dominant Typographic Verdict Banner) -->
+        <div class="card card-welcome" id="welcomeCard">
           <div class="welcome-text">
-            <div class="welcome-greeting">Welcome Back, Alex! 👋</div>
-            <div class="welcome-subtitle">Account Holder: <strong>Alex R.</strong></div>
-            <div class="balance-label">Current Bank Balance</div>
-            <div class="balance-amount" id="balanceAmount">₹ 0<span class="balance-decimal">.00</span></div>
-            <div class="balance-change positive">
-              <span class="change-arrow">↑</span> +₹ 2,340 this month
+            <div class="verdict-header-row">
+              <span class="verdict-signal" id="heroRecSignal">Pending</span>
+              <span class="verdict-asset-label" id="heroTargetAsset">Pending</span>
+              <span class="verdict-price-tag" id="heroAssetPrice">Pending</span>
             </div>
+            <div class="verdict-sublabel">Multi-Agent Consensus Verdict</div>
+            <div class="balance-amount" id="balanceAmount">Pending</div>
+            <div class="verdict-meta-row" id="heroRiskHorizon">
+              <span class="verdict-meta-item">Horizon: <strong id="heroHorizonVal">Pending</strong></span>
+              <span class="verdict-meta-item">Risk: <strong id="heroRiskVal">Pending</strong></span>
+              <span class="verdict-meta-item">Confidence: <strong id="heroConfidenceVal">Pending</strong></span>
+            </div>
+            <p class="verdict-rationale-text" id="heroExecutiveRationale">
+              Run a query to display the implemented agents' verdicts and retrieved evidence.
+            </p>
           </div>
           <div class="welcome-chart-mini">
-            <canvas id="miniSparkline" width="120" height="60" aria-label="Balance sparkline"></canvas>
+            <span class="evaluation-pending">Daily curve: pending</span>
           </div>
         </div>
 
-        <!-- Health Score Card -->
-        <div class="card card-health glassmorphism" id="healthCard">
+        <!-- Decision Confidence Gauge -->
+        <div class="card card-health" id="healthCard">
           <div class="health-header">
-            <span class="health-title">Financial Health Score</span>
-            <span class="health-badge">Excellent</span>
+            <span class="health-title">Decision Confidence</span>
+            <span class="health-badge" id="gaugeVerdictBadge">Pending</span>
           </div>
           <div class="health-gauge-wrap">
-            <canvas id="healthGauge" width="160" height="90" aria-label="Health score gauge"></canvas>
-            <div class="gauge-value">85</div>
-            <div class="gauge-label">/100</div>
+            <canvas id="healthGauge" width="160" height="90" aria-label="Decision confidence gauge"></canvas>
+            <div class="gauge-value" id="gaugeScoreVal">Pending</div>
+            <div class="gauge-label" id="gaugeScoreLabel"></div>
           </div>
           <div class="health-stats">
-            <div class="health-stat"><span class="hs-label">Savings Rate</span><span class="hs-value positive">28%</span></div>
-            <div class="health-stat"><span class="hs-label">Debt Ratio</span><span class="hs-value">12%</span></div>
-            <div class="health-stat"><span class="hs-label">Goals On Track</span><span class="hs-value positive">3/4</span></div>
+            <div class="health-stat"><span class="hs-label">Agent Consensus</span><span class="hs-value" id="statConsensus">Pending</span></div>
+            <div class="health-stat"><span class="hs-label">RAG Grounding</span><span class="hs-value" id="statGrounding">Pending</span></div>
+            <div class="health-stat"><span class="hs-label">Contradictions</span><span class="hs-value" id="statContradictions">Pending</span></div>
           </div>
         </div>
 
-        <!-- Quick Stats -->
-        <div class="card card-stats glassmorphism" id="statsCard">
+        <!-- Stat Cards Row (Secondary Hairline Stat Tiles) -->
+        <div class="card card-stats" id="statsCard">
           <div class="stats-grid">
             <div class="stat-item">
-              <div class="stat-icon icon-income">↑</div>
-              <div class="stat-info">
-                <div class="stat-label">Monthly Income</div>
-                <div class="stat-value">₹ 72,000</div>
-              </div>
+              <div class="stat-label">Cumulative Return</div>
+              <div class="stat-value" id="statCumReturn">Pending</div>
+              <div style="font-size:10.5px; color:var(--text-muted); margin-top:2px;">S&amp;P 500: <span id="statBenchmarkReturn">Pending</span></div>
             </div>
             <div class="stat-item">
-              <div class="stat-icon icon-expense">↓</div>
-              <div class="stat-info">
-                <div class="stat-label">Monthly Spend</div>
-                <div class="stat-value">₹ 26,330</div>
-              </div>
+              <div class="stat-label">Sharpe Ratio</div>
+              <div class="stat-value" id="statSharpe">Pending</div>
+              <div style="font-size:10.5px; color:var(--text-muted); margin-top:2px;">S&amp;P 500: <span id="statBenchmarkSharpe">Pending</span></div>
             </div>
             <div class="stat-item">
-              <div class="stat-icon icon-savings">✦</div>
-              <div class="stat-info">
-                <div class="stat-label">Net Savings</div>
-                <div class="stat-value positive">₹ 45,670</div>
-              </div>
+              <div class="stat-label">Max Drawdown</div>
+              <div class="stat-value" id="statDrawdown">Pending</div>
+              <div style="font-size:10.5px; color:var(--text-muted); margin-top:2px;">S&amp;P 500: <span id="statBenchmarkDrawdown">Pending</span></div>
             </div>
             <div class="stat-item">
-              <div class="stat-icon icon-invest">◈</div>
-              <div class="stat-info">
-                <div class="stat-label">Investments</div>
-                <div class="stat-value">₹ 1,20,000</div>
-              </div>
+              <div class="stat-label">Decision Accuracy</div>
+              <div class="stat-value" id="statAccuracy">Pending</div>
+              <div style="font-size:10.5px; color:var(--text-muted); margin-top:2px;">Single-agent: <span id="statSingleAgentAccuracy">Pending</span></div>
             </div>
           </div>
         </div>
 
       </section>
 
-      <!-- ROW 2: Spending Chart + AI Tips -->
-      <section class="grid-row row-mid" aria-label="Spending analysis">
+      <!-- ROW 2: Benchmark Performance Chart + Multi-Agent Highlights -->
+      <section class="grid-row row-mid" aria-label="Performance and Agent Insights">
 
-        <!-- Monthly Spending Summary Chart -->
-        <div class="card card-chart glassmorphism" id="spendingCard">
+        <!-- Strategy Benchmark Comparison Chart -->
+        <div class="card card-chart" id="spendingCard">
           <div class="card-header">
             <div>
-              <div class="card-title">Monthly Spending Summary</div>
-              <div class="card-subtitle">Segmented by category • AI Trend overlay</div>
+              <div class="card-title">Live Market Return Comparison</div>
+              <div class="card-subtitle">Selected ticker vs S&amp;P 500 (Yahoo Finance)</div>
             </div>
-            <div class="chart-controls">
-              <button class="chart-btn active" data-period="6m">6M</button>
-              <button class="chart-btn" data-period="3m">3M</button>
-              <button class="chart-btn" data-period="1m">1M</button>
-              <span class="ai-live-badge">✦ AI Forecast</span>
+            <div class="chart-options" id="chartTimeframes">
+              <button class="btn-opt active" data-months="6">6M</button>
+              <button class="btn-opt" data-months="3">3M</button>
+              <button class="btn-opt" data-months="1">1M</button>
             </div>
           </div>
-          <div class="chart-wrapper">
-            <canvas id="spendingChart" aria-label="Monthly spending bar chart"></canvas>
+          <p id="dashboardCurveStatus" class="evaluation-pending hidden">Live market curve: pending.</p>
+          <div class="chart-wrapper hidden">
+            <canvas id="spendingChart" aria-label="Strategy comparison chart"></canvas>
           </div>
           <div class="chart-legend" id="chartLegend">
-            <span class="legend-item"><span class="legend-dot" style="background:#22d3ee"></span>Groceries</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#6366f1"></span>Rent</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>Entertainment</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>Dining</span>
-            <span class="legend-item"><span class="legend-dot" style="background:#ec4899"></span>Transport</span>
-            <span class="legend-item"><span class="legend-dot legend-dot-dash" style="background:#facc15"></span>AI Trend</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span>Selected ticker (live)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--muted)"></span>S&amp;P 500 (live)</span>
           </div>
         </div>
 
-        <!-- AI Financial Tips -->
-        <div class="card card-tips glassmorphism" id="tipsCard">
+        <!-- Specialist Agents Live Feed Panel -->
+        <div class="card card-tips" id="tipsCard">
           <div class="card-header">
-            <div class="card-title">✦ AI Financial Tips</div>
-            <span class="refresh-btn" id="refreshTips" title="Refresh tips">↻</span>
+            <div class="card-title">Specialist Agent Findings</div>
+            <div style="display: flex; gap: 8px;">
+              <span class="ai-live-badge" id="aiStatus" style="display:none; animation: pulse 1.5s infinite;">Coordinating...</span>
+              <span class="refresh-btn" id="refreshAiTips" title="Re-query specialist agents">Re-Evaluate</span>
+            </div>
           </div>
           <div class="tips-list" id="tipsList">
-            <div class="tip-card tip-green">
-              <div class="tip-icon">📉</div>
-              <div class="tip-body">
-                <div class="tip-type">AI Insight</div>
-                <div class="tip-text">Your dining spend is <strong>15% lower</strong> than last month — keep it up!</div>
-              </div>
-            </div>
-            <div class="tip-card tip-blue">
-              <div class="tip-icon">💡</div>
-              <div class="tip-body">
-                <div class="tip-type">Optimization Tip</div>
-                <div class="tip-text">Moving <strong>₹500 to savings</strong> now will secure your 'New Car' goal 3 weeks early.</div>
-              </div>
-            </div>
-            <div class="tip-card tip-amber">
-              <div class="tip-icon">⚠️</div>
-              <div class="tip-body">
-                <div class="tip-type">Budget Alert</div>
-                <div class="tip-text">Entertainment budget is <strong>78% used</strong>. Limit 2 more outings this month.</div>
-              </div>
-            </div>
-            <div class="tip-card tip-purple">
-              <div class="tip-icon">🎯</div>
-              <div class="tip-body">
-                <div class="tip-type">Goal Forecast</div>
-                <div class="tip-text">At current rate, you'll reach your <strong>Emergency Fund goal</strong> in 6 weeks.</div>
-              </div>
-            </div>
+            <!-- Populated dynamically -->
           </div>
         </div>
 
       </section>
 
-      <!-- ROW 3: Transaction Feed -->
-      <section class="grid-row row-bottom" aria-label="Transactions">
+      <!-- ROW 3: Decision Feed (Repurposed Transaction Table) -->
+      <section class="grid-row row-bottom" aria-label="Decision History">
         <div class="card card-transactions glassmorphism" id="txCard">
           <div class="card-header">
             <div>
-              <div class="card-title">Transaction Intelligence Feed</div>
-              <div class="card-subtitle">Powered by Axia AI • Real-time categorization</div>
+              <div class="card-title">Decision Intelligence &amp; Recommendation Log</div>
+              <div class="card-subtitle">Verified recommendations generated across specialist agents with RAG evidence</div>
             </div>
             <div class="tx-controls">
-              <select class="filter-select" id="txFilter" aria-label="Filter transactions">
-                <option value="all">All Categories</option>
-                <option value="groceries">Groceries</option>
-                <option value="dining">Dining</option>
-                <option value="transport">Transport</option>
-                <option value="entertainment">Entertainment</option>
+              <select class="filter-select" id="txFilter" aria-label="Filter recommendations">
+                <option value="all">All Recommendations</option>
+                <option value="buy">Buy Recommendations</option>
+                <option value="hold">Hold Recommendations</option>
+                <option value="sell">Sell Recommendations</option>
               </select>
-              <button class="icon-btn" id="exportBtn" aria-label="Export transactions">⤓ Export</button>
+              <button class="icon-btn" id="exportBtn" aria-label="Export recommendations">⤓ Export Decisions</button>
             </div>
           </div>
           <div class="table-wrapper">
-            <table class="tx-table" role="table" aria-label="Transaction history">
+            <table class="tx-table" role="table" aria-label="Decision log table">
               <thead>
                 <tr>
-                  <th scope="col">Description</th>
-                  <th scope="col">Category</th>
-                  <th scope="col" id="sortDate" class="sortable">Date ↕</th>
-                  <th scope="col">Amount</th>
-                  <th scope="col">AI Confidence</th>
-                  <th scope="col">Status</th>
+                  <th scope="col">Asset / Query</th>
+                  <th scope="col">Consensus</th>
+                  <th scope="col">Decision Confidence</th>
+                  <th scope="col">Supervisor Status</th>
+                  <th scope="col">RAG Sources Cited</th>
+                  <th scope="col">Timestamp</th>
                 </tr>
               </thead>
               <tbody id="txBody">
@@ -436,207 +535,538 @@
           </div>
           <div class="tx-pagination">
             <button class="page-btn" id="prevPage" disabled>← Prev</button>
-            <span class="page-info" id="pageInfo">Page 1 of 3</span>
-            <button class="page-btn" id="nextPage">Next →</button>
+            <span class="page-info" id="pageInfo">Page 1 of 1</span>
+            <button class="page-btn" id="nextPage" disabled>Next →</button>
           </div>
         </div>
       </section>
 
     </div><!-- /page-dashboard -->
 
-    <!-- BUDGETS PAGE -->
-    <div class="page-content hidden" id="page-budgets">
+    <!-- 2. QUERY / ANALYZE PAGE (New Core Screen) -->
+    <div class="page-content hidden" id="page-query">
+      <div class="page-hero">
+        <h1 class="page-title">Query &amp; Multi-Agent Planner</h1>
+        <p class="page-desc">Analyze stock or portfolio queries with the implemented specialist agents and retrieved evidence</p>
+      </div>
+
+      <!-- Query Console Card -->
+      <div class="query-console-card">
+        <div class="query-input-wrap">
+          <span style="font-size:20px;">✦</span>
+          <input type="text" id="queryConsoleInput" class="query-main-input" placeholder="Ask about a stock, portfolio, or market scenario (e.g. 'Is NVDA a buy for 6 months growth?')…" />
+          <button class="btn-analyze-query" id="btnExecutePlanner">
+            <span>Decompose &amp; Analyze</span>
+            <span>→</span>
+          </button>
+        </div>
+
+        <div class="quick-prompts-row">
+          <span style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Quick Prompts:</span>
+          <span class="quick-prompt-chip" data-prompt="Analyze NVDA for a 6-month capital growth portfolio">NVDA 6M Growth</span>
+          <span class="quick-prompt-chip" data-prompt="Is Apple (AAPL) undervalued based on latest 10-K and DCF?">AAPL DCF Valuation</span>
+          <span class="quick-prompt-chip" data-prompt="Stress-test tech portfolio against a 50bps Fed rate hike">Fed Rate Hike Stress-Test</span>
+          <span class="quick-prompt-chip" data-prompt="Reconcile technical momentum vs fundamental valuation for MSFT">MSFT Consensus Reconcile</span>
+          <span class="quick-prompt-chip" data-prompt="Evaluate TSLA risk profile considering auto gross margins">TSLA Margin Risk Analysis</span>
+        </div>
+
+        <!-- Personalization Context Modifiers -->
+        <div class="context-modifiers-grid">
+          <div class="context-modifier-item">
+            <label>Investment Horizon</label>
+            <select id="ctxHorizon" class="context-select">
+              <option value="1-3 Months">1-3 Months (Tactical)</option>
+              <option value="6-12 Months" selected>6-12 Months (Medium-term)</option>
+              <option value="2-5 Years">2-5 Years (Strategic / Structural)</option>
+            </select>
+          </div>
+          <div class="context-modifier-item">
+            <label>Risk Appetite</label>
+            <select id="ctxRisk" class="context-select">
+              <option value="Conservative">🛡️ Conservative (Capital Preservation)</option>
+              <option value="Moderate" selected>⚖️ Moderate (Balanced)</option>
+              <option value="Aggressive">🚀 Aggressive (Maximum Return)</option>
+            </select>
+          </div>
+          <div class="context-modifier-item">
+            <label>Primary Goal</label>
+            <select id="ctxGoal" class="context-select">
+              <option value="Capital Growth" selected>📈 Long-term Capital Growth</option>
+              <option value="Dividend Yield">💰 Dividend Yield &amp; Income</option>
+              <option value="Hedging">🛡️ Downside Risk Hedging</option>
+            </select>
+          </div>
+          <div class="context-modifier-item">
+            <label>Portfolio Constraints</label>
+            <select id="ctxConstraint" class="context-select">
+              <option value="Max 15% Weight">Max 15% Single-Stock Weight</option>
+              <option value="ESG Focus">ESG / Clean Tech Filter</option>
+              <option value="High Liquidity">High Daily Liquidity Required</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Planner / Coordinator Pipeline Visualizer -->
+      <div class="pipeline-visualizer-card" id="plannerPipelineCard">
+        <div class="pipeline-header">
+          <div>
+            <h3 style="font-size:16px; font-weight:700; color:var(--text-primary);">Planner / Coordinator Orchestration Pipeline</h3>
+            <div style="font-size:12px; color:var(--text-secondary);">Real-time multi-agent execution DAG (Directed Acyclic Graph)</div>
+          </div>
+          <span class="academic-badge" id="pipelineStatusBadge">Ready for Dispatch</span>
+        </div>
+
+        <div class="pipeline-stages">
+          <!-- Stage 1 -->
+          <div class="pipeline-stage-node completed" id="stageNode1">
+            <div class="stage-title-wrap">
+              <span class="stage-name">1. Query Decomposition</span>
+              <span class="stage-status-pill done" id="stagePill1">Done</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--text-muted);">Planner parsed query into subtasks &amp; routing table</div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="pipeline-stage-node active" id="stageNode2">
+            <div class="stage-title-wrap">
+              <span class="stage-name">2. Specialist Dispatch</span>
+              <span class="stage-status-pill running" id="stagePill2">Running</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--text-muted);">Implemented specialist agents executing analysis in parallel</div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="pipeline-stage-node" id="stageNode3">
+            <div class="stage-title-wrap">
+              <span class="stage-name">3. RAG Evidence Grounding</span>
+              <span class="stage-status-pill queued" id="stagePill3">Queued</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--text-muted);">Vector retrieval over SEC 10-K &amp; research notes</div>
+          </div>
+
+          <!-- Stage 4 -->
+          <div class="pipeline-stage-node" id="stageNode4">
+            <div class="stage-title-wrap">
+              <span class="stage-name">4. Supervisor / Verifier</span>
+              <span class="stage-status-pill queued" id="stagePill4">Queued</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--text-muted);">Consistency check &amp; contradiction resolution</div>
+          </div>
+
+          <!-- Stage 5 -->
+          <div class="pipeline-stage-node" id="stageNode5">
+            <div class="stage-title-wrap">
+              <span class="stage-name">5. Consensus Decision</span>
+              <span class="stage-status-pill queued" id="stagePill5">Queued</span>
+            </div>
+            <div style="font-size:11.5px; color:var(--text-muted);">Credibility-weighted Buy/Hold/Sell synthesis</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generated Decision Output Box -->
+      <div id="queryResultContainer" style="display:block;">
+        <!-- Injected by app.js after query runs -->
+      </div>
+    </div><!-- /page-query -->
+
+    <!-- 3. PORTFOLIO (PAPER-TRADING) PAGE -->
+    <div class="page-content hidden" id="page-portfolio">
       <div class="page-hero" style="display:flex; justify-content:space-between; align-items:center;">
         <div>
-          <h1 class="page-title">Smart Budgets</h1>
-          <p class="page-desc">Tracking manually against your specific targets</p>
+          <h1 class="page-title">Paper-Trading Portfolio</h1>
+          <p class="page-desc">Simulated asset allocation and execution history powered by FinCollab AI recommendations</p>
         </div>
-        <button class="btn-primary" id="openBudgetsBtn" style="height: fit-content;">Update Budgets</button>
+        <button class="btn-primary" id="openPaperOrderFromPage" style="height:fit-content;">+ New Paper Order</button>
       </div>
-      <div class="budgets-grid" id="budgetsGrid">
-        <!-- injected by JS -->
-      </div>
-    </div>
 
-    <!-- INVESTMENTS PAGE -->
-    <div class="page-content hidden" id="page-investments">
-      <div class="page-hero">
-        <h1 class="page-title">Investments</h1>
-        <p class="page-desc">AI-tracked portfolio performance &amp; allocation</p>
-      </div>
       <div class="investments-grid">
-
-        <!-- Portfolio Donut -->
+        <!-- Portfolio Allocation Donut -->
         <div class="card glassmorphism inv-card" id="invPortfolio">
-          <div class="card-title">Portfolio Overview</div>
+          <div class="card-title">Asset Allocation (Paper Portfolio)</div>
           <div class="inv-chart-wrap">
             <canvas id="portfolioChart" aria-label="Investment portfolio donut chart"></canvas>
           </div>
           <div class="inv-portfolio-total" id="invTotal">
-            <div class="inv-total-label">Total Invested</div>
-            <div class="inv-total-value">₹ 1,20,000</div>
-            <div class="inv-total-change">↑ +12.4% all time</div>
+            <div class="inv-total-label">Total Portfolio Value</div>
+            <div class="inv-total-value" id="portfolioTotalVal">$45,723.50</div>
+            <div class="inv-total-change" id="portfolioReturnPct" style="color:var(--accent-green);">↑ +12.4% Cumulative Paper Return</div>
           </div>
           <div class="inv-legend" id="invLegend"></div>
         </div>
 
-        <!-- Performance Line -->
+        <!-- Performance Line Chart -->
         <div class="card glassmorphism inv-card" id="invPerf">
           <div class="inv-perf-header">
-            <div class="card-title">Performance Trend</div>
+            <div class="card-title">Paper Portfolio Cumulative Return</div>
             <div class="inv-period-btns" id="invPeriodBtns">
+              <button class="inv-period-btn" data-period="1m">1M</button>
               <button class="inv-period-btn" data-period="3m">3M</button>
-              <button class="inv-period-btn" data-period="6m">6M</button>
-              <button class="inv-period-btn active" data-period="1y">1Y</button>
+              <button class="inv-period-btn active" data-period="6m">6M</button>
+              <button class="inv-period-btn" data-period="1y">1Y</button>
             </div>
           </div>
           <div class="inv-perf-stats">
             <div class="inv-perf-stat">
-              <span class="inv-perf-label">Current Value</span>
-              <span class="inv-perf-value">₹ 1,20,000</span>
+              <span class="inv-perf-label">Simulated Capital</span>
+              <span class="inv-perf-value">$50,000.00</span>
             </div>
             <div class="inv-perf-stat">
-              <span class="inv-perf-label">Total Return</span>
-              <span class="inv-perf-value up">+₹ 22,000</span>
+              <span class="inv-perf-label">Unrealized P&amp;L</span>
+              <span class="inv-perf-value up" id="portfolioUnrealizedPnL">+$1,809.50</span>
             </div>
             <div class="inv-perf-stat">
-              <span class="inv-perf-label">XIRR</span>
-              <span class="inv-perf-value up">+18.3%</span>
+              <span class="inv-perf-label">Cash Buffer</span>
+              <span class="inv-perf-value" id="portfolioCashBuffer">$25,000.00</span>
             </div>
           </div>
-          <div class="inv-chart-wrap">
-            <canvas id="perfChart" aria-label="Investment performance line chart"></canvas>
+          <div class="chart-wrapper" style="height:220px; margin-top:14px;">
+            <canvas id="perfChart" aria-label="Paper portfolio return line chart"></canvas>
           </div>
         </div>
 
-        <!-- Investment Simulator -->
-        <div class="card glassmorphism inv-card" id="invSimulator" style="grid-column: 1 / -1;">
-          <div class="card-title" style="color: var(--accent-blue);">✦ AI Investment Simulator</div>
-          <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 20px;">Simulate potential returns or losses over a 30-day period based on real-time market risk profiles.</p>
-          
-          <div style="display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap;">
-            <div class="form-group" style="flex: 1; min-width: 200px;">
-              <label>Investment Amount (₹)</label>
-              <input type="number" id="simAmount" class="form-input" placeholder="e.g. 50000" min="0" style="width: 100%; background: var(--bg-input);">
+        <!-- Active Positions Table -->
+        <div class="card glassmorphism inv-card" style="grid-column: 1 / -1;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Active Paper Positions</div>
+              <div class="card-subtitle">Real-time simulated holdings matched with FinCollab AI agent consensus</div>
             </div>
-            <div class="form-group" style="flex: 1; min-width: 200px;">
-              <label>Risk Profile &amp; Asset Class</label>
-              <select id="simRisk" class="form-input" style="width: 100%; background: var(--bg-input);">
-                <option value="low">🛡️ Low Risk (Govt Bonds, FDs)</option>
-                <option value="medium">📊 Medium Risk (Index Funds, Bluechips)</option>
-                <option value="high">🚀 High Risk (Crypto, Options)</option>
-              </select>
-            </div>
-            <button class="btn-primary" id="btnSimulate" style="height: 42px; padding: 0 24px; white-space: nowrap;">Run Simulation →</button>
+            <span class="academic-badge">Non-Custodial Academic Simulation</span>
           </div>
-          
-          <!-- Simulation Results -->
-          <div id="simResult" style="margin-top: 24px; padding: 20px; border-radius: var(--radius-md); background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.15); display: none; animation: slideDown 0.3s ease;">
-            <div style="font-size: 14px; font-weight: 700; margin-bottom: 12px; color: var(--text-primary);">30-Day Forecast Results</div>
-            <div style="display: flex; gap: 32px; flex-wrap: wrap;">
-               <div>
-                 <div style="font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Expected Value</div>
-                 <div id="simExpected" style="font-size: 24px; font-weight: 800; font-family: var(--font-brand); color: var(--text-primary);">₹ 0</div>
-               </div>
-               <div>
-                 <div style="font-size: 11.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Projected P/L</div>
-                 <div id="simPL" style="font-size: 24px; font-weight: 800; font-family: var(--font-brand);">0</div>
-               </div>
-            </div>
-            <div id="simDesc" style="margin-top: 14px; font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; padding-top: 14px; border-top: 1px solid rgba(59,130,246,0.1);"></div>
+          <div class="table-wrapper">
+            <table class="tx-table" role="table">
+              <thead>
+                <tr>
+                  <th>Ticker / Name</th>
+                  <th>Shares</th>
+                  <th>Avg Cost</th>
+                  <th>Market Price</th>
+                  <th>Market Value</th>
+                  <th>Unrealized P&amp;L</th>
+                  <th>FinCollab Consensus</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="paperPositionsBody">
+                <!-- Injected by JS -->
+              </tbody>
+            </table>
           </div>
         </div>
-
       </div>
-    </div>
+    </div><!-- /page-portfolio -->
 
-    <!-- PROFILE PAGE -->
+    <!-- 4. AGENTS & EVIDENCE PAGE -->
+    <div class="page-content hidden" id="page-agents">
+      <div class="page-hero" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h1 class="page-title">Specialist Agents &amp; Evidence Grounding</h1>
+          <p class="page-desc">Inspect individual specialist agent findings, assumptions, RAG citations, and supervisor arbitration</p>
+        </div>
+        <button class="btn-secondary" id="btnRefreshAgentsView" style="height:fit-content;">✦ Refresh Agent Reports</button>
+      </div>
+
+      <!-- Specialist Agents Cards Grid -->
+      <div class="agents-grid-layout" id="specialistsCardsGrid">
+        <!-- Injected by JS with active agents returned by the backend -->
+      </div>
+
+      <!-- Supervisor / Verifier Credibility Layer Panel -->
+      <div class="verifier-panel-card" id="supervisorVerifierCard">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:20px;">⚖️</span>
+              <h2 style="font-size:18px; font-weight:800; color:var(--text-primary);">Supervisor / Verifier &amp; Credibility Layer</h2>
+            </div>
+            <div style="font-size:13px; color:var(--text-secondary); margin-top:4px;">
+              Cross-agent consistency audit, contradiction detection, and credibility-weighted aggregation
+            </div>
+          </div>
+          <span class="badge-rec" id="verifierStatusBadge">Contradiction: Pending</span>
+        </div>
+
+        <div style="font-size:12px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px;">
+          Flagged Disagreements &amp; Resolutions:
+        </div>
+        <div id="contradictionsList">
+          <!-- Injected by JS -->
+        </div>
+
+        <div style="margin-top:18px; padding-top:16px; border-top:1px solid var(--bg-border);">
+          <div style="font-size:12px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">
+            Empirical Credibility Weighting Applied:
+          </div>
+          <div class="weights-pills-bar" id="credibilityWeightsBar">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </div>
+    </div><!-- /page-agents -->
+
+    <!-- 5. RESEARCH (RAG LIBRARY) PAGE -->
+    <div class="page-content hidden" id="page-research">
+      <div class="page-hero" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h1 class="page-title">Research &amp; RAG Document Library</h1>
+          <p class="page-desc">Ingested SEC filings, monetary policy transcripts, and institutional equity research powering agent retrieval</p>
+        </div>
+        <button class="btn-primary" id="openIngestModalBtn" style="height:fit-content;">+ Ingest New Document</button>
+      </div>
+
+      <div class="card card-transactions glassmorphism" style="margin-top:10px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Indexed Knowledge Base Documents</div>
+            <div class="card-subtitle">Grounding source data for RAG citations and agent factual verification</div>
+          </div>
+          <div class="tx-controls">
+            <select class="filter-select" id="ragTypeFilter" aria-label="Filter documents by type">
+              <option value="all">All Document Types</option>
+              <option value="SEC 10-K Filing">SEC 10-K Filings</option>
+              <option value="SEC 10-Q Filing">SEC 10-Q Filings</option>
+              <option value="Earnings Transcript">Earnings Transcripts</option>
+              <option value="Equity Research">Equity Research</option>
+              <option value="Monetary Policy">Monetary Policy</option>
+            </select>
+            <input type="text" id="ragSearchInput" placeholder="Filter by title or ticker..." class="form-input" style="padding:6px 12px; font-size:13px; width:220px;" />
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="tx-table" role="table">
+            <thead>
+              <tr>
+                <th>Document Title</th>
+                <th>Ticker / Scope</th>
+                <th>Type</th>
+                <th>Source</th>
+                <th>Chunks Indexed</th>
+                <th>Retrieval Confidence</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="ragTableBody">
+              <!-- Injected by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- /page-research -->
+
+    <!-- 6. EVALUATION (BACKTESTS VS BASELINES) PAGE -->
+    <div class="page-content hidden" id="page-evaluation">
+      <div class="page-hero">
+        <h1 class="page-title">Evaluation &amp; Backtest Benchmarks</h1>
+        <p class="page-desc">Comparative academic results loaded from the project evaluation data file</p>
+      </div>
+
+      <div class="card glassmorphism evaluation-meta" id="evaluationMetadata">
+        <div><strong>Backtest window:</strong> <span id="evalWindow">Pending</span></div>
+        <div><strong>Universe:</strong> <span id="evalUniverse">Pending</span></div>
+        <div><strong>Full-system decisions/run:</strong> <span id="evalDecisionCount">Pending</span></div>
+        <div><strong>Runs:</strong> <span id="evalRunCount">Pending</span></div>
+        <div><strong>Sharpe risk-free rate:</strong> <span id="evalRiskFreeRate">Pending</span></div>
+      </div>
+
+      <div class="card card-chart glassmorphism evaluation-daily-card">
+        <div class="card-header">
+          <div class="card-title">Daily cumulative return</div>
+        </div>
+        <p id="dailyCurveStatus" class="evaluation-pending">Daily curve: pending</p>
+        <div class="chart-wrapper evaluation-daily-chart hidden">
+          <canvas id="evalReturnsChart" aria-label="Daily cumulative return chart"></canvas>
+        </div>
+      </div>
+
+      <div class="evaluation-chart-grid">
+        <div class="card card-chart glassmorphism">
+          <div class="card-header"><div class="card-title">Annualized return (%)</div></div>
+          <div class="chart-wrapper"><canvas id="evalAnnualizedChart" aria-label="Annualized return chart"></canvas></div>
+        </div>
+        <div class="card card-chart glassmorphism">
+          <div class="card-header"><div class="card-title">Max drawdown magnitude (%)</div></div>
+          <div class="chart-wrapper"><canvas id="evalMaxDrawdownChart" aria-label="Maximum drawdown magnitude chart"></canvas></div>
+        </div>
+        <div class="card card-chart glassmorphism">
+          <div class="card-header"><div class="card-title">Decision accuracy (%)</div></div>
+          <div class="chart-wrapper"><canvas id="evalAccuracyChart" aria-label="Decision accuracy chart"></canvas></div>
+        </div>
+        <div class="card card-chart glassmorphism">
+          <div class="card-header"><div class="card-title">Sharpe ratio</div></div>
+          <div class="chart-wrapper"><canvas id="evalSharpeChart" aria-label="Sharpe ratio chart"></canvas></div>
+        </div>
+      </div>
+      <p class="evaluation-caption" id="evalChartsCaption">Evaluation summary: pending.</p>
+
+      <div class="card card-transactions glassmorphism">
+        <div class="card-header">
+          <div class="card-title">Main results</div>
+        </div>
+        <div class="table-wrapper">
+          <table class="benchmark-table" role="table">
+            <thead>
+              <tr>
+                <th>System</th>
+                <th>Decisions/run</th>
+                <th>Cumulative return (%)</th>
+                <th>Annualized return (%)</th>
+                <th>Sharpe ratio</th>
+                <th>Max drawdown (%)</th>
+                <th>Decision accuracy (%)</th>
+                <th>Macro F1</th>
+                <th>Calmar ratio</th>
+              </tr>
+            </thead>
+            <tbody id="benchmarkTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card card-transactions glassmorphism">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Ablation study</div>
+            <div class="card-subtitle">Without RAG, without Supervisor, without personalization</div>
+          </div>
+        </div>
+        <p id="ablationPending" class="evaluation-pending">Ablation study (without RAG, without Supervisor, without personalization): pending</p>
+        <div class="table-wrapper">
+          <table class="benchmark-table hidden" id="ablationTable" role="table">
+            <thead id="ablationTableHead"></thead>
+            <tbody id="ablationTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- /page-evaluation -->
+
+    <!-- 7. PROFILE & PERSONALIZATION PAGE -->
     <div class="page-content hidden" id="page-profile">
       <div class="page-hero">
-        <h1 class="page-title">Profile &amp; Settings</h1>
-        <p class="page-desc">Manage your account and preferences</p>
+        <h1 class="page-title">Personalization &amp; Profile Settings</h1>
+        <p class="page-desc">Define risk preferences, portfolio constraints, and investment objectives that condition the Planner Agent</p>
       </div>
       <div class="profile-grid">
-        <div class="card glassmorphism profile-info-card">
-          <div class="profile-avatar-xl">AR</div>
-          <div class="profile-details">
-            <div class="pd-row"><span class="pd-label">Name</span><span class="pd-value">Alex R.</span></div>
-            <div class="pd-row"><span class="pd-label">Email</span><span class="pd-value">alex@example.com</span></div>
-            <div class="pd-row"><span class="pd-label">Member Since</span><span class="pd-value">Jan 2025</span></div>
-            <div class="pd-row"><span class="pd-label">Plan</span><span class="pd-value plan-badge">Premium</span></div>
-          </div>
-          <button class="btn-primary mt-1">Edit Profile</button>
+        <!-- Personalization Settings Card -->
+        <div class="card glassmorphism" style="grid-column: 1 / span 1;">
+          <div class="card-title" style="margin-bottom:16px;">🎯 Personalization &amp; Constraints Module</div>
+          <form id="personalizationForm" class="expense-form">
+            <div class="form-group">
+              <label>Primary Investment Goals</label>
+              <input type="text" id="prefGoals" class="form-input" value="Long-term Capital Growth & Tech Outperformance" style="background:var(--bg-input);" />
+            </div>
+            <div class="form-group">
+              <label>Risk Tolerance Level</label>
+              <select id="prefRisk" class="form-input" style="background:var(--bg-input);">
+                <option value="Conservative">🛡️ Conservative (Preserve Capital)</option>
+                <option value="Moderate">⚖️ Moderate (Balanced)</option>
+                <option value="Moderate-Aggressive" selected>🚀 Moderate-Aggressive (Tech / Growth)</option>
+                <option value="Aggressive">🔥 Aggressive (Maximum Asymmetric Upside)</option>
+              </select>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+              <div class="form-group">
+                <label>Max Single-Asset Weight (%)</label>
+                <input type="number" id="prefMaxWeight" class="form-input" value="18" min="5" max="50" style="background:var(--bg-input);" />
+              </div>
+              <div class="form-group">
+                <label>Capital Allocation ($)</label>
+                <input type="number" id="prefCapitalAllocation" class="form-input" min="0" step="0.01" placeholder="Pending" style="background:var(--bg-input);" />
+              </div>
+              <div class="form-group">
+                <label>Minimum Cash Buffer (%)</label>
+                <input type="number" id="prefCashBuffer" class="form-input" value="15" min="0" max="50" style="background:var(--bg-input);" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>ESG &amp; Exclusion Criteria</label>
+              <input type="text" id="prefESG" class="form-input" value="Low Carbon / Clean Energy Preference" style="background:var(--bg-input);" />
+            </div>
+            <div class="form-group">
+              <label>Default Investment Horizon</label>
+              <select id="prefHorizon" class="form-input" style="background:var(--bg-input);">
+                <option value="1-3 Months">1-3 Months</option>
+                <option value="6-12 Months" selected>6-12 Months</option>
+                <option value="2-5 Years">2-5 Years</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary" style="margin-top:10px;">Save Personalization Profile →</button>
+          </form>
         </div>
+
+        <!-- Account & Preferences Card -->
         <div class="card glassmorphism profile-settings-card">
-          <div class="card-title">Preferences</div>
+          <div class="profile-avatar-xl" style="margin-bottom:14px;">FC</div>
+          <div class="pd-row"><span class="pd-label">Name</span><span class="pd-value">Demo User</span></div>
+          <div class="pd-row"><span class="pd-label">Email</span><span class="pd-value">demo@fincollab.ai</span></div>
+          <div class="pd-row"><span class="pd-label">Role</span><span class="pd-value plan-badge">Research Tier</span></div>
+          <div class="pd-row"><span class="pd-label">Execution Mode</span><span class="pd-value" style="color:var(--accent-green);">Paper-Trading Only</span></div>
+
+          <hr class="panel-divider" style="margin:20px 0;" />
+          <div class="card-title" style="margin-bottom:12px;">System Preferences</div>
           <div class="pref-list">
             <div class="pref-item">
-              <span>🌙 Dark Mode</span>
-              <label class="toggle"><input type="checkbox" id="toggleDarkMode" /><span class="toggle-slider"></span></label>
-            </div>
-            <div class="pref-item">
-              <span>🔔 Push Notifications</span>
-              <label class="toggle"><input type="checkbox" id="toggleNotifications" checked /><span class="toggle-slider"></span></label>
-            </div>
-            <div class="pref-item">
-              <span>🤖 AI Suggestions</span>
+              <span>🤖 Multi-Agent Auto-Coordination</span>
               <label class="toggle"><input type="checkbox" id="toggleAI" checked /><span class="toggle-slider"></span></label>
             </div>
             <div class="pref-item">
-              <span>📧 Weekly Reports</span>
-              <label class="toggle"><input type="checkbox" id="toggleReports" /><span class="toggle-slider"></span></label>
+              <span>⚖️ Supervisor Contradiction Alerts</span>
+              <label class="toggle"><input type="checkbox" id="toggleNotifications" checked /><span class="toggle-slider"></span></label>
             </div>
+            <div class="pref-item">
+              <span>📚 RAG Source Citing</span>
+              <label class="toggle"><input type="checkbox" id="toggleReports" checked /><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+
+          <hr class="panel-divider" style="margin:20px 0;" />
+          <div class="card-title" style="margin-bottom:12px;">About / Model info</div>
+          <div class="about-model-list">
+            <div><strong>Live advisory model</strong><span id="aboutAdvisoryModel">Loading configuration...</span></div>
+            <div><strong>Backtests</strong><span id="aboutBacktestModel">Loading configuration...</span></div>
+            <div><strong>Market data</strong><span id="aboutMarketData">Loading configuration...</span></div>
+            <div><strong>Retrieval</strong><span id="aboutRetrieval">Loading configuration...</span></div>
+            <div><strong>Execution</strong><span id="aboutExecution">Loading configuration...</span></div>
           </div>
         </div>
       </div>
-    </div>
+    </div><!-- /page-profile -->
 
   </main>
 
   <!-- RIGHT AI COLUMN -->
-  <aside class="right-panel" id="rightPanel" aria-label="AI Alerts and Smart Budgeting">
+  <aside class="right-panel" id="rightPanel" aria-label="Supervisor Alerts and Specialist Status">
 
-    <!-- Top 3 AI Alerts -->
+    <!-- Top Supervisor Disagreements / Contradictions (Repurposed Top 3 AI Alerts) -->
     <section class="rp-section" aria-labelledby="aiAlertsHeading">
       <div class="rp-header">
-        <h2 class="rp-title" id="aiAlertsHeading">Top 3 AI Alerts</h2>
-        <button class="rp-more" aria-label="More alerts">···</button>
+        <h2 class="rp-title" id="aiAlertsHeading">Supervisor Verifier Audits</h2>
+        <span class="academic-badge" id="auditStatusBadge" style="font-size:10px;">Audit pending</span>
       </div>
       <div class="alerts-list" id="alertsList">
-        <!-- Injected dynamically by app.js based on user inputs -->
+        <!-- Injected dynamically by app.js -->
       </div>
     </section>
 
-    <!-- Smart Budgeting -->
-    <section class="rp-section" aria-labelledby="smartBudgetHeading">
+    <!-- Active Specialist Agents Status -->
+    <section class="rp-section" aria-labelledby="specialistsHeading">
       <div class="rp-header">
-        <h2 class="rp-title" id="smartBudgetHeading">Smart Budgeting</h2>
-        <select class="rp-select" id="budgetWidget" aria-label="Select budget period">
-          <option>This Month</option>
-          <option>Last Month</option>
-          <option>Q1 2026</option>
-        </select>
+        <h2 class="rp-title" id="specialistsHeading">4 Active Specialists</h2>
       </div>
-      <div class="budget-circles" id="budgetCircles">
+      <div style="display:flex; flex-direction:column; gap:8px;" id="agentsMiniList">
         <!-- Injected by JS -->
       </div>
-      <div class="ai-rec" id="aiRec">
-        <div class="ai-rec-icon">✦</div>
-        <div class="ai-rec-body">
-          <div class="ai-rec-title">AI Recommendation</div>
-          <div class="ai-rec-text">Reduce dining out by ₹50 to meet your monthly savings goal.</div>
-        </div>
-      </div>
     </section>
 
-    <!-- Savings Goals -->
+    <!-- Active Personalization Constraints -->
     <section class="rp-section" aria-labelledby="goalsHeading">
       <div class="rp-header">
-        <h2 class="rp-title" id="goalsHeading">Savings Goals</h2>
-        <button class="rp-add-goal" id="addGoalBtn" aria-label="Add goal">+</button>
+        <h2 class="rp-title" id="goalsHeading">Active Personalization</h2>
+        <button class="rp-add-goal" id="editPrefShortcut" title="Edit Personalization"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button>
       </div>
       <div class="goals-list" id="goalsList">
-        <!-- Injected dynamically by app.js based on custom inputs -->
+        <!-- Injected dynamically by app.js -->
       </div>
     </section>
 
@@ -646,97 +1076,56 @@
 
 <!-- FOOTER -->
 <footer class="app-footer" role="contentinfo">
-  <span>Axia Finance © 2026</span>
+  <span>FinCollab AI © 2026</span>
   <span class="footer-sep">|</span>
-  <span>End-to-End Encrypted</span>
+  <span class="academic-badge">Academic Multi-Agent Evaluation &amp; Paper Trading</span>
   <span class="footer-sep">|</span>
-  <a href="#" class="footer-link">AI Transparency</a>
+  <a href="#" class="footer-link">RAG Provenance</a>
   <span class="footer-sep">|</span>
-  <a href="#" class="footer-link">Security Center</a>
+  <a href="#" class="footer-link">Supervisor Verifier Docs</a>
 </footer>
+
+<!-- AI CHATBOT WIDGET (FinCollab Financial Q&A Assistant) -->
+<div id="axiaChatWidget" class="axia-chat-widget">
+  <div id="axiaChatWindow" class="axia-chat-window glassmorphism hidden">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">FC</div>
+        <div>
+          <div class="chat-name">FinCollab Advisor</div>
+          <div class="chat-status">Planned • Financial Q&amp;A not implemented</div>
+        </div>
+      </div>
+      <button id="closeChat" class="chat-close">✕</button>
+    </div>
+    <div id="chatMessages" class="chat-messages">
+      <div class="msg bot">Financial Q&amp;A is planned and not implemented. Run a specialist analysis query to see verdicts and retrieved evidence.</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Financial Q&A is planned..." autocomplete="off">
+      <button id="sendChat" class="chat-send">➹</button>
+    </div>
+  </div>
+  <button id="toggleChat" class="chat-toggle-btn">
+    <span class="chat-icon">✦</span>
+    <span class="chat-badge">FC</span>
+  </button>
+</div>
 
 <!-- TOAST NOTIFICATIONS -->
 <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
 <script>
-  // Auth Guard — redirect to login if no token
+  // Session Init — Set Default Demo User if none
   if (!localStorage.getItem('axia_token')) {
-    window.location.href = 'login.html';
+    localStorage.setItem('axia_token', 'demo_fincollab_token_2026');
+    localStorage.setItem('axia_user', JSON.stringify({
+      id: 'demo-user-1',
+      name: 'Demo User',
+      email: 'demo@fincollab.ai'
+    }));
   }
-  // Populate user name from stored data
-  try {
-    const u = JSON.parse(localStorage.getItem('axia_user') || '{}');
-    if (u.name) {
-      document.querySelectorAll('.user-name, .topbar-name, .profile-name-lg').forEach(el => el.textContent = u.name);
-      document.querySelectorAll('.avatar, .avatar-sm, .profile-avatar-lg, .profile-avatar-xl').forEach(el => {
-        el.textContent = u.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
-      });
-      const welc = document.querySelector('.welcome-greeting');
-      if (welc) welc.textContent = 'Welcome Back, ' + u.name.split(' ')[0] + '! 👋';
-      const sub = document.querySelector('.welcome-subtitle');
-      if (sub) sub.innerHTML = 'Account Holder: <strong>' + u.name + '</strong>';
-      const pemail = document.querySelector('.profile-email');
-      if (pemail) pemail.textContent = u.email || 'alex@example.com';
-    }
-  } catch(e) {}
 </script>
 <script src="app.js"></script>
-<script>
-  // Logout handler — attached after app.js so profile menu items exist
-  document.querySelectorAll('.profile-menu-item').forEach(item => {
-    if (item.textContent.includes('Logout')) {
-      item.addEventListener('click', function(e) {
-        e.stopImmediatePropagation();
-        localStorage.removeItem('axia_token');
-        localStorage.removeItem('axia_user');
-        window.location.href = 'login.html';
-      });
-    }
-  });
-</script>
-
-<form id="loginForm">
-  <input type="email" id="email" required>
-  <input type="password" id="password" required>
-  <button type="submit">Login</button>
-</form>
-
-<script>
-// LOGIN HANDLER (works if login form exists anywhere)
-document.getElementById("loginForm")?.addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const email = document.getElementById("email")?.value;
-  const password = document.getElementById("password")?.value;
-
-  try {
-    const res = await fetch("http://localhost:5000/api/auth/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ email, password })
-    });
-
-    const data = await res.json();
-
-    if (data.token) {
-      localStorage.setItem("axia_token", data.token);
-      localStorage.setItem("axia_user", JSON.stringify(data.user));
-
-      alert("Login successful ✅");
-
-      // reload same page (dashboard)
-      window.location.href = "index.html";
-    } else {
-      alert(data.msg || "Login failed ❌");
-    }
-
-  } catch (err) {
-    console.error(err);
-    alert("Server error ❌");
-  }
-});
-</script>
 </body>
 </html>

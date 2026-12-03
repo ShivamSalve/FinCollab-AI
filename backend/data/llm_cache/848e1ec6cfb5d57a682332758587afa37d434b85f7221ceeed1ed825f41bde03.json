@@ -1,0 +1,22 @@
+{
+  "key": "848e1ec6cfb5d57a682332758587afa37d434b85f7221ceeed1ed825f41bde03",
+  "agent": "SingleAgent",
+  "ticker": "AAPL",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "RECOMMENDATION: HOLD  \nCONFIDENCE: 71  \nRATIONALE: Apple’s share price sits well above its 50‑day ($263.39) and 200‑day ($227.40) moving averages, indicating bullish momentum, while a modest 95 % VaR (‑1.82 %) suggests limited downside risk. The latest 10‑Q shows a 5 % YoY revenue increase to $85.8 B and record services revenue of $24.2 B, supporting a healthy earnings outlook. However, the RSI of 70.2 signals an overbought condition, tempering the bullish bias. Combined with a recent 50 bps Fed rate cut that should aid equity valuations, the balance of fundamentals and technicals points to a neutral stance pending further price correction.",
+  "usage": {
+    "queue_time": 0.315593866,
+    "prompt_tokens": 461,
+    "prompt_time": 0.0273103,
+    "completion_tokens": 411,
+    "completion_time": 0.852757962,
+    "total_tokens": 872,
+    "total_time": 0.880068262,
+    "completion_tokens_details": {
+      "reasoning_tokens": 233
+    }
+  }
+}

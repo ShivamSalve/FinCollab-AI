@@ -1,0 +1,22 @@
+{
+  "key": "299bfa050d2825e700f2035f9f14c24e7cb7c763e6f10a2bf70fd37b5b13f663",
+  "agent": "Fundamental",
+  "ticker": "AAPL",
+  "date": "2025-11-03",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: BUY  \nSCORE: 78  \nANALYSIS: Apple’s Q3 FY2025 results show a 5% YoY revenue increase to $85.8 bn, record‑high Services revenue and a solid 46.3% gross margin, supporting a forward‑looking free‑cash‑flow conversion of roughly 20% and a DCF‑derived intrinsic price of $300‑$320 per share (≈12‑19% upside to the current $269.05). The ongoing hyperscaler capex wave and Apple’s expanding custom‑silicon portfolio further underpin a sustainable 4‑5% long‑term revenue CAGR, justifying a bullish stance.",
+  "usage": {
+    "queue_time": 0.34180818,
+    "prompt_tokens": 325,
+    "prompt_time": 0.01721699,
+    "completion_tokens": 379,
+    "completion_time": 0.798728273,
+    "total_tokens": 704,
+    "total_time": 0.815945263,
+    "completion_tokens_details": {
+      "reasoning_tokens": 230
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "key": "fb23928237a9ee59f607277092fc8d4856144285b56110431f1d14d73d6d124b",
+  "agent": "Fundamental",
+  "ticker": "MSFT",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "**VERDICT:** HOLD  \n**SCORE:** 58  \n\n**ANALYSIS:** Microsoft’s FY 2025 10‑K shows cloud revenue up 23% and an 18% rise in Intelligent Cloud operating income, supporting a 12‑15% annual revenue growth outlook and a 38% operating margin that yields a DCF‑derived intrinsic value of roughly $390‑$410 per share—well below the current $486.74 price. While the cloud‑driven growth tailwinds remain robust, the market premium appears stretched, suggesting a neutral position rather than a clear‑cut buy.",
+  "usage": {
+    "queue_time": 0.287179902,
+    "prompt_tokens": 310,
+    "prompt_time": 0.015600109,
+    "completion_tokens": 1051,
+    "completion_time": 2.194825346,
+    "total_tokens": 1361,
+    "total_time": 2.210425455,
+    "completion_tokens_details": {
+      "reasoning_tokens": 918
+    }
+  }
+}

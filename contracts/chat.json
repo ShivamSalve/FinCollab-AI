@@ -1,0 +1,22 @@
+{
+  "id": "chat",
+  "method": "POST",
+  "url": "/api/chat",
+  "requestBody": {
+    "message": "Hello",
+    "context": {
+      "currentDecision": "BUY",
+      "targetAsset": "NVDA",
+      "confidence": 88
+    }
+  },
+  "responseExamples": [
+    {
+      "status": 200,
+      "example": {
+        "reply": "👋 Hello! I am **FinCollab Advisor**, your multi-agent financial decision-support assistant. \n\nI coordinate insights across 8 specialist agents (Market Data, Fundamentals, Technicals, Sentiment, Risk, Portfolio Decision, Financial Q&A, and Macro Scenarios) grounded by RAG research. \n\nHow can I help you today? You can ask me:\n• *\"Should I buy NVDA or AAPL?\"*\n• *\"How is my paper portfolio performing?\"*\n• *\"What did the latest 10-K filing say?\"*\n• *\"How does the Supervisor resolve contradictions?\"*"
+      },
+      "source": "captured"
+    }
+  ]
+}

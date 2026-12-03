@@ -3,6 +3,9 @@ node_modules/
 .DS_Store
 *.log
 *.zip
+backend/data/*.sqlite
+backend/data/*.sqlite-shm
+backend/data/*.sqlite-wal
 dist/
 build/
 .vscode/

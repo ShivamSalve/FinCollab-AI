@@ -1,0 +1,22 @@
+{
+  "key": "c53964ddf6195ced2b52654eace049d888e5dd9b1a87336a1b7e3cbc028cb451",
+  "agent": "Supervisor",
+  "ticker": "AAPL",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "RECOMMENDATION: HOLD  \nCONFIDENCE: 70  \nCONTRADICTION: Scenario analysis recommends SELL while fundamental, technical, and risk analyses all recommend HOLD; the conflict is resolved by giving greater weight to the consensus of the three primary analyses.  \nRATIONALE: The intrinsic valuation indicates the stock is significantly overvalued, and technical indicators show a strong but potentially overbought trend, both supporting a neutral stance; the single adverse scenario does not outweigh the overall moderate risk and consensus hold view.",
+  "usage": {
+    "queue_time": 0.216705414,
+    "prompt_tokens": 645,
+    "prompt_time": 0.084947865,
+    "completion_tokens": 362,
+    "completion_time": 0.765762056,
+    "total_tokens": 1007,
+    "total_time": 0.850709921,
+    "completion_tokens_details": {
+      "reasoning_tokens": 250
+    }
+  }
+}

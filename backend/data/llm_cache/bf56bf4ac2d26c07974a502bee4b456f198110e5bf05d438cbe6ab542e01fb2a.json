@@ -1,0 +1,22 @@
+{
+  "key": "bf56bf4ac2d26c07974a502bee4b456f198110e5bf05d438cbe6ab542e01fb2a",
+  "agent": "Scenario",
+  "ticker": "MSFT",
+  "date": "2025-11-03",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "PASS_COUNT: 2  \nVERDICT: HOLD  \nANALYSIS: Microsoft’s exposure to a modest Fed rate hike and a strong tech‑capex environment yields limited downside (‑3.2%) and solid upside (+13.8%), indicating good resilience in those scenarios. However, the company is more vulnerable to a stagflationary supply shock, with an estimated ‑6.3% impact that exceeds typical risk tolerances for a high‑beta (1.15) stock.",
+  "usage": {
+    "queue_time": 0.392650638,
+    "prompt_tokens": 212,
+    "prompt_time": 0.010370076,
+    "completion_tokens": 434,
+    "completion_time": 0.910057444,
+    "total_tokens": 646,
+    "total_time": 0.92042752,
+    "completion_tokens_details": {
+      "reasoning_tokens": 325
+    }
+  }
+}

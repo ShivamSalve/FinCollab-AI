@@ -1,0 +1,22 @@
+{
+  "key": "b3d7e7356540c8485ac056b15f5d21b7c031a652d37bb9dd7ea4d58981ecbef2",
+  "agent": "SingleAgent",
+  "ticker": "AAPL",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "RECOMMENDATION: HOLD  \nCONFIDENCE: 78  \nRATIONALE: Apple’s price is well above its 50‑day and 200‑day moving averages, reflecting a strong uptrend, while the RSI of 70.2 signals short‑term overbought conditions that could limit upside. Fundamentals remain solid: Q3 FY2025 revenue grew 5% YoY to $85.8 B, services hit a record $24.2 B, and gross margin stayed robust at 46.3%. Macro‑environment is supportive after the Fed’s 50 bps rate cut, and Apple’s beta (~1.05) suggests moderate volatility. Given the bullish trend but technical caution, a neutral “hold” stance is appropriate.",
+  "usage": {
+    "queue_time": 0.30412065,
+    "prompt_tokens": 461,
+    "prompt_time": 0.044890555,
+    "completion_tokens": 527,
+    "completion_time": 1.10719269,
+    "total_tokens": 988,
+    "total_time": 1.152083245,
+    "completion_tokens_details": {
+      "reasoning_tokens": 363
+    }
+  }
+}

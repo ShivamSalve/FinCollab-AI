@@ -1,0 +1,30 @@
+{
+  "id": "market-search",
+  "method": "GET",
+  "url": "/api/market/search?q=NVDA",
+  "requestBody": null,
+  "responseExamples": [
+    {
+      "status": 200,
+      "example": {
+        "results": [
+          {
+            "ticker": "NVDA",
+            "name": "NVIDIA Corporation",
+            "exchange": "NMS",
+            "type": "EQUITY"
+          }
+        ]
+      },
+      "source": "captured"
+    },
+    {
+      "status": 500,
+      "example": {
+        "error": "Could not fetch market data",
+        "detail": "provider error"
+      },
+      "source": "route error shape"
+    }
+  ]
+}

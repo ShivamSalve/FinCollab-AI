@@ -1,0 +1,20 @@
+{
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "NVDA"
+  ],
+  "startDate": "2025-10-01",
+  "endDate": "2026-01-01",
+  "rebalanceFrequency": "monthly",
+  "initialCapital": 100000,
+  "transactionCostBps": 10,
+  "slippageBps": 5,
+  "personalization": {
+    "maxPositionWeight": 18,
+    "minCashBuffer": 15,
+    "riskTolerance": "Moderate"
+  },
+  "ablations": {},
+  "seed": 42
+}

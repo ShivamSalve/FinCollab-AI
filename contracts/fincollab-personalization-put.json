@@ -1,0 +1,30 @@
+{
+  "id": "fincollab-personalization-put",
+  "method": "PUT",
+  "url": "/api/fincollab/personalization",
+  "requestBody": {
+    "goals": "Contract snapshot",
+    "riskTolerance": "Moderate",
+    "maxPositionWeight": 18,
+    "esgPreference": "None",
+    "investmentHorizon": "6-12 Months",
+    "cashBuffer": 15
+  },
+  "responseExamples": [
+    {
+      "status": 200,
+      "example": {
+        "msg": "Personalization profile updated successfully",
+        "preferences": {
+          "goals": "Contract snapshot",
+          "riskTolerance": "Moderate",
+          "maxPositionWeight": 18,
+          "esgPreference": "None",
+          "investmentHorizon": "6-12 Months",
+          "cashBuffer": 15
+        }
+      },
+      "source": "captured"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "key": "072db1ba30df647b1cfcd56fe71274893c796a629a23fbd72c1f91b110dc19c7",
+  "agent": "Fundamental",
+  "ticker": "NVDA",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: BUY  \nSCORE: 84  \nANALYSIS: Using a two‑stage DCF, we project FY2026 revenue of $30 bn growing ~45 % YoY (driven by Blackwell GPU shipments and the $210 bn hyperscaler capex pipeline) before tapering to a 12 % terminal growth rate; with a WACC of 8.5 % and a 75 % gross margin, the model yields an intrinsic equity value of roughly $250 per share, a ~39 % upside to the current $179.92 price. The extraordinary YoY revenue surge (+122 % in Q2 FY2026) and sustained high margins suggest robust near‑term growth, justifying a bullish stance despite inevitable deceleration as the market matures.",
+  "usage": {
+    "queue_time": 0.383803975,
+    "prompt_tokens": 321,
+    "prompt_time": 0.018850825,
+    "completion_tokens": 405,
+    "completion_time": 0.854754842,
+    "total_tokens": 726,
+    "total_time": 0.873605667,
+    "completion_tokens_details": {
+      "reasoning_tokens": 230
+    }
+  }
+}

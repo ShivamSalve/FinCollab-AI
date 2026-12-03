@@ -1,0 +1,34 @@
+{
+  "id": "fincollab-portfolio",
+  "method": "GET",
+  "url": "/api/fincollab/portfolio",
+  "requestBody": null,
+  "responseExamples": [
+    {
+      "status": 200,
+      "example": {
+        "totalInvested": 44013.5,
+        "currentTotal": 45723.5,
+        "totalUnrealizedPnL": 1710,
+        "totalReturnPct": "3.89",
+        "cashBalance": 25000,
+        "positions": [
+          {
+            "id": "pos-1",
+            "ticker": "NVDA",
+            "name": "NVIDIA Corporation",
+            "shares": 45,
+            "avgBuyPrice": 118.5,
+            "currentPrice": 132.8,
+            "changePct": 12.07,
+            "marketValue": 5976,
+            "unrealizedPnL": 643.5,
+            "status": "Active",
+            "recommendation": "BUY"
+          }
+        ]
+      },
+      "source": "captured"
+    }
+  ]
+}

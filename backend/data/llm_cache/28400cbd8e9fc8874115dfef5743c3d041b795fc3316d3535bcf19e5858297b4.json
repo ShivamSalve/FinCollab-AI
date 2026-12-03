@@ -1,0 +1,22 @@
+{
+  "key": "28400cbd8e9fc8874115dfef5743c3d041b795fc3316d3535bcf19e5858297b4",
+  "agent": "Risk",
+  "ticker": "AAPL",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: HOLD  \nSCORE: 65  \nANALYSIS: A 95% parametric VaR of –1.97% indicates modest downside risk over a one‑day horizon, while a beta of 1.05 suggests AAPL’s price moves slightly more than the broader market. Given the limited tail exposure and no position‑size restriction, the risk‑adjusted outlook is neutral, supporting a hold recommendation.",
+  "usage": {
+    "queue_time": 0.045274324,
+    "prompt_tokens": 168,
+    "prompt_time": 0.006749673,
+    "completion_tokens": 251,
+    "completion_time": 0.529702339,
+    "total_tokens": 419,
+    "total_time": 0.536452012,
+    "completion_tokens_details": {
+      "reasoning_tokens": 155
+    }
+  }
+}

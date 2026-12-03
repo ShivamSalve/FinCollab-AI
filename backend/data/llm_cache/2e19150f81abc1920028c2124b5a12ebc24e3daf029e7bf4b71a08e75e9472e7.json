@@ -1,0 +1,22 @@
+{
+  "key": "2e19150f81abc1920028c2124b5a12ebc24e3daf029e7bf4b71a08e75e9472e7",
+  "agent": "Technical",
+  "ticker": "MSFT",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: SELL  \nSCORE: 35  \nANALYSIS: MSFT is trading below its 50‑day moving average, indicating short‑term weakness, while still sitting above the 200‑day average, showing limited long‑term support. The 14‑day RSI at 38.4 suggests the stock is approaching oversold territory but lacks a clear bullish reversal signal, warranting a cautious sell stance.",
+  "usage": {
+    "queue_time": 0.213480033,
+    "prompt_tokens": 174,
+    "prompt_time": 0.009217537,
+    "completion_tokens": 252,
+    "completion_time": 0.527607125,
+    "total_tokens": 426,
+    "total_time": 0.536824662,
+    "completion_tokens_details": {
+      "reasoning_tokens": 157
+    }
+  }
+}

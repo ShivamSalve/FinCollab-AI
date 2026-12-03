@@ -1,0 +1,22 @@
+{
+  "key": "ffb086d710822932009c051c29e504b166551f48f5564fd3815edcc97db5dc08",
+  "agent": "Supervisor",
+  "ticker": "AAPL",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "RECOMMENDATION: HOLD  \nCONFIDENCE: 68  \nCONTRADICTION: Valuation (Fundamental) shows AAPL is markedly overvalued relative to its intrinsic $115‑$130 range, while Risk and Scenario models flag low downside and a bullish stress‑test profile; the contradiction is resolved by giving greater weight to the fundamental overvaluation and technical overbought signals, which together limit upside despite favorable risk metrics.  \nRATIONALE: Although risk‑adjusted analyses suggest modest downside and resilience under most stress scenarios, the current price far exceeds intrinsic value and technical indicators signal overbought conditions, leading to a neutral HOLD stance.",
+  "usage": {
+    "queue_time": 0.316698653,
+    "prompt_tokens": 653,
+    "prompt_time": 0.074791438,
+    "completion_tokens": 563,
+    "completion_time": 1.1882518069999999,
+    "total_tokens": 1216,
+    "total_time": 1.263043245,
+    "completion_tokens_details": {
+      "reasoning_tokens": 422
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "key": "9d18b948d6482f17285092dbac1ba319619436091e34089523bc0e8403593fd6",
+  "agent": "Scenario",
+  "ticker": "AAPL",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "PASS_COUNT: 2  \nVERDICT: BUY  \nANALYSIS: AAPL’s modest beta (1.05) limits downside in a rate‑spike scenario, keeping the projected loss within a tolerable –3% threshold, while the tech‑capex surge yields a strong upside. The stagflation‑driven supply shock exceeds the loss tolerance, but the majority of stress tests remain resilient, supporting a bullish stance.",
+  "usage": {
+    "queue_time": 0.213002725,
+    "prompt_tokens": 212,
+    "prompt_time": 0.010916576,
+    "completion_tokens": 298,
+    "completion_time": 0.616258418,
+    "total_tokens": 510,
+    "total_time": 0.627174994,
+    "completion_tokens_details": {
+      "reasoning_tokens": 201
+    }
+  }
+}

@@ -12,61 +12,44 @@ const Sidebar = ({ user }) => {
 
   const navItems = [
     { path: '/', label: 'Dashboard', icon: '⬡' },
-    { path: '/budgets', label: 'Budgets', icon: '📊' },
+    { path: '/budgets', label: 'Smart Budgets', icon: '💳' },
     { path: '/investments', label: 'Investments', icon: '📈' },
     { path: '/profile', label: 'Profile & Settings', icon: '👤' },
   ];
 
   const getInitials = (name) => {
-    return name ? name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) : 'AR';
+    return name ? name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) : 'FC';
   };
 
   const handleQuickSave = async () => {
-    if (!quickAmount || !quickCategory) return;
-    
+    if (!quickAmount) return;
     try {
-      const getCatClass = (cat) => {
-        const map = {
-          groceries: 'cat-groceries',
-          rent: 'cat-rent',
-          entertainment: 'cat-entertainment',
-          dining: 'cat-food',
-          transport: 'cat-transport',
-          health: 'cat-health',
-          shopping: 'cat-groceries',
-          utilities: 'cat-rent'
-        };
-        return map[cat.toLowerCase()] || 'cat-food';
-      };
-
-      const newTx = {
-        userId: user.id || user._id,
-        desc: 'Quick Expense',
-        category: quickCategory,
-        catClass: getCatClass(quickCategory),
-        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, '/'),
-        amount: `−₹ ${parseFloat(quickAmount).toLocaleString('en-IN')}`,
-        type: 'debit',
-        confidence: 95,
-        status: 'pending'
-      };
-
-      await axios.post('http://localhost:5000/api/transactions', newTx);
+      const ticker = quickAmount.toUpperCase();
+      const shares = parseInt(quickCategory, 10) || 10;
+      await axios.post('http://localhost:5000/api/fincollab/paper-order', {
+        ticker,
+        shares,
+        action: 'BUY'
+      }).catch(err => {
+        console.warn('Paper order simulation:', err.message);
+      });
       setQuickAmount('');
       setQuickCategory('');
       setQuickOpen(false);
-      // Fire a lightweight custom event instead of full page reload
-      window.dispatchEvent(new Event('axia:transactions-updated'));
+      window.dispatchEvent(new CustomEvent('fincollab:order-placed', { detail: { ticker, shares } }));
     } catch (err) {
-      console.error('Quick Save Error:', err);
+      console.error('Quick Order Error:', err);
     }
   };
 
   return (
     <aside className="sidebar" id="sidebar">
       <div className="sidebar-logo">
-        <div className="logo-icon">A</div>
-        <span className="logo-text">Axia Finance</span>
+        <div className="logo-icon">FC</div>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          <span className="logo-text">FinCollab AI</span>
+          <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: '600', letterSpacing: '0.5px' }}>MULTI-AGENT DECISION</span>
+        </div>
       </div>
 
       <nav className="sidebar-nav">
@@ -88,49 +71,45 @@ const Sidebar = ({ user }) => {
 
       <div className="sidebar-add-btn-wrap">
         <button className="btn-add-expense" onClick={openExpenseModal}>
-          <span className="add-icon">➕</span>
-          <span>Add Expense</span>
+          <span className="add-icon">✦</span>
+          <span>New Query</span>
         </button>
       </div>
 
       <div className="quick-add-panel">
         <div className="quick-add-header" onClick={() => setQuickOpen(!quickOpen)}>
-          <span>⚡ Quick Add</span>
+          <span>⚡ Paper Order</span>
           <span className={`chevron ${quickOpen ? 'open' : ''}`}>▾</span>
         </div>
         {quickOpen && (
           <div className="quick-add-body">
             <div className="quick-add-row">
               <input 
-                type="number" 
+                type="text" 
                 className="quick-input" 
-                placeholder="₹ Amount" 
+                placeholder="Ticker (NVDA)" 
                 value={quickAmount}
                 onChange={(e) => setQuickAmount(e.target.value)}
               />
-              <select 
-                className="quick-select"
+              <input 
+                type="number" 
+                className="quick-input" 
+                placeholder="Shares" 
                 value={quickCategory}
                 onChange={(e) => setQuickCategory(e.target.value)}
-              >
-                <option value="">Category</option>
-                <option value="Groceries">🛒 Groceries</option>
-                <option value="Dining">🍽️ Dining</option>
-                <option value="Transport">🚗 Transport</option>
-                <option value="Entertainment">🎬 Entertainment</option>
-              </select>
+              />
             </div>
-            <button className="btn-quick-save" onClick={handleQuickSave}>Save →</button>
+            <button className="btn-quick-save" onClick={handleQuickSave}>Simulate →</button>
           </div>
         )}
       </div>
 
       <div className="sidebar-footer">
         <div className="sidebar-user">
-          <div className="avatar">{getInitials(user.name)}</div>
+          <div className="avatar">{getInitials(user?.name)}</div>
           <div className="user-info">
-            <span className="user-name">{user.name}</span>
-            <span className="user-role">Premium Member</span>
+            <span className="user-name">{user?.name || 'Demo User'}</span>
+            <span className="user-role">Research / Paper Trader</span>
           </div>
           <span className="chevron-right">›</span>
         </div>

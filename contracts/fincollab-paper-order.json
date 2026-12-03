@@ -1,0 +1,35 @@
+{
+  "id": "fincollab-paper-order",
+  "method": "POST",
+  "url": "/api/fincollab/paper-order",
+  "requestBody": {
+    "ticker": "ZZCONTRACT",
+    "shares": "1",
+    "price": 123.45,
+    "action": "BUY"
+  },
+  "responseExamples": [
+    {
+      "status": 200,
+      "example": {
+        "msg": "Simulated paper BUY order executed for 1 shares of ZZCONTRACT at $123.45.",
+        "positions": [
+          {
+            "id": "pos-1",
+            "ticker": "NVDA",
+            "name": "NVIDIA Corporation",
+            "shares": 45,
+            "avgBuyPrice": 118.5,
+            "currentPrice": 132.8,
+            "changePct": 12.07,
+            "marketValue": 5976,
+            "unrealizedPnL": 643.5,
+            "status": "Active",
+            "recommendation": "BUY"
+          }
+        ]
+      },
+      "source": "captured"
+    }
+  ]
+}

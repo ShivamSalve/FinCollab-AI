@@ -1,0 +1,40 @@
+{
+  "id": "market-history",
+  "method": "GET",
+  "url": "/api/market/history/NVDA?period=1m&benchmark=true",
+  "requestBody": null,
+  "responseExamples": [
+    {
+      "status": 200,
+      "example": {
+        "ticker": "NVDA",
+        "period": "1m",
+        "interval": "1d",
+        "data": [
+          {
+            "date": "2026-11-02",
+            "close": 202.05999755859375,
+            "pctReturn": 0
+          }
+        ],
+        "benchmark": [
+          {
+            "date": "2026-11-02",
+            "close": 7541.39990234375,
+            "pctReturn": 0
+          }
+        ],
+        "timestamp": "2026-12-02T14:01:54.537Z"
+      },
+      "source": "captured"
+    },
+    {
+      "status": 500,
+      "example": {
+        "error": "Could not fetch market data",
+        "detail": "provider error"
+      },
+      "source": "route error shape"
+    }
+  ]
+}

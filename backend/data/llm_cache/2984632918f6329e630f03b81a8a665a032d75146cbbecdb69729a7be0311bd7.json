@@ -1,0 +1,22 @@
+{
+  "key": "2984632918f6329e630f03b81a8a665a032d75146cbbecdb69729a7be0311bd7",
+  "agent": "SingleAgent",
+  "ticker": "AAPL",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "RECOMMENDATION: HOLD  \nCONFIDENCE: 70  \nRATIONALE: AAPL trades well above its 50‑ and 200‑day moving averages, indicating strong upward momentum, but the RSI of 81.7 signals an overbought condition and a potential short‑term pullback. Recent earnings show modest top‑line growth (+5% YoY) and record services revenue, supporting a positive outlook, while the broader environment is favorable after the Fed’s rate cut and robust semiconductor capex. Given the bullish trend tempered by short‑term overbought risk, a neutral (hold) stance is warranted with moderate confidence.",
+  "usage": {
+    "queue_time": 0.315221194,
+    "prompt_tokens": 461,
+    "prompt_time": 0.027142745,
+    "completion_tokens": 384,
+    "completion_time": 0.811617966,
+    "total_tokens": 845,
+    "total_time": 0.838760711,
+    "completion_tokens_details": {
+      "reasoning_tokens": 245
+    }
+  }
+}

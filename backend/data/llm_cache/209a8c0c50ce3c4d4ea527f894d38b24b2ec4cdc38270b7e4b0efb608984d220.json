@@ -1,0 +1,22 @@
+{
+  "key": "209a8c0c50ce3c4d4ea527f894d38b24b2ec4cdc38270b7e4b0efb608984d220",
+  "agent": "Fundamental",
+  "ticker": "AAPL",
+  "date": "2025-11-03",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "VERDICT: SELL  \nSCORE: 35  \nANALYSIS: Using a 30% free‑cash‑flow‑to‑revenue conversion on FY2025 annualized revenue of ≈ $343 bn, a 5% near‑term growth rate, 4% thereafter, a WACC of 9% and a 2% terminal growth rate yields an intrinsic equity value of roughly $1.6 tn (≈ $103 per share), well below the current $269.05 market price. While services revenue is at a record $24.2 bn and semiconductor‑driven capex trends support future margins, the gap between intrinsic and market valuation suggests the stock is materially over‑priced at present.",
+  "usage": {
+    "queue_time": 0.326841603,
+    "prompt_tokens": 325,
+    "prompt_time": 0.092946273,
+    "completion_tokens": 1902,
+    "completion_time": 3.97159567,
+    "total_tokens": 2227,
+    "total_time": 4.064541943,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1741
+    }
+  }
+}

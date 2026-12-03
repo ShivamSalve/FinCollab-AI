@@ -1,0 +1,22 @@
+{
+  "key": "09b2bc60192434dffb01bb466b589a670b9c55f68f9dd83a45167bffb412fcd6",
+  "agent": "Risk",
+  "ticker": "AAPL",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: BUY  \nSCORE: 72  \nANALYSIS: AAPL’s 95 % parametric VaR of –1.82 % indicates modest downside risk, and its beta of 1.05 suggests only slightly higher volatility than the market. With the position comfortably below the 18 % single‑stock cap, the risk‑adjusted profile supports a bullish stance.",
+  "usage": {
+    "queue_time": 0.787934491,
+    "prompt_tokens": 168,
+    "prompt_time": 0.04268847,
+    "completion_tokens": 251,
+    "completion_time": 0.541832953,
+    "total_tokens": 419,
+    "total_time": 0.584521423,
+    "completion_tokens_details": {
+      "reasoning_tokens": 161
+    }
+  }
+}

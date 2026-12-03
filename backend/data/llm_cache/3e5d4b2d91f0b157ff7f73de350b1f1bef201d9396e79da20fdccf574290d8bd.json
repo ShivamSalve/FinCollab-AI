@@ -1,0 +1,22 @@
+{
+  "key": "3e5d4b2d91f0b157ff7f73de350b1f1bef201d9396e79da20fdccf574290d8bd",
+  "agent": "Fundamental",
+  "ticker": "MSFT",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "**VERDICT:** SELL  \n**SCORE:** 28  \n\n**ANALYSIS:** A DCF using FY 2025 free‑cash‑flow of ≈ $70 bn, 12 % revenue/F‑CF growth for five years, a 7 % WACC and a 2.5 % terminal growth rate yields an equity value of roughly $290 per share—well below the current $519.71 price, implying a sizable overvaluation despite strong cloud revenue (+23 %) and robust hyperscaler capex trends. The modest margin expansion and high cost‑of‑capital assumptions leave limited upside, supporting a sell recommendation.",
+  "usage": {
+    "queue_time": 0.158772489,
+    "prompt_tokens": 310,
+    "prompt_time": 0.016410405,
+    "completion_tokens": 837,
+    "completion_time": 1.748167789,
+    "total_tokens": 1147,
+    "total_time": 1.764578194,
+    "completion_tokens_details": {
+      "reasoning_tokens": 694
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "key": "63c88707e74402ab1bf80b8e1071e96f887e590bc5f362614f2bec34ced87582",
+  "agent": "Risk",
+  "ticker": "MSFT",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: HOLD  \nSCORE: 57  \nANALYSIS: A 95% parametric VaR of –2.19% indicates a modest probability of a loss exceeding that magnitude, while a beta of 1.15 suggests Microsoft is slightly more volatile than the market, implying moderate tail‑risk. Given the risk profile and the 18% single‑stock exposure limit, the risk‑adjusted outlook does not justify a decisive buy or sell, supporting a neutral position.",
+  "usage": {
+    "queue_time": 0.244822189,
+    "prompt_tokens": 168,
+    "prompt_time": 0.090227421,
+    "completion_tokens": 268,
+    "completion_time": 0.562989092,
+    "total_tokens": 436,
+    "total_time": 0.653216513,
+    "completion_tokens_details": {
+      "reasoning_tokens": 160
+    }
+  }
+}

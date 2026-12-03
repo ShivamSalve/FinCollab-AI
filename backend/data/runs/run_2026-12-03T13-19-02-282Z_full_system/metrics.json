@@ -1,0 +1,20 @@
+{
+  "cumulativeReturn": -0.32733117748145946,
+  "annualizedReturn": -1.853755971645632,
+  "volatility": 3.090660673545444,
+  "sharpeRatio": -1.7033296697383211,
+  "sortinoRatio": -2.2741471937866393,
+  "maxDrawdown": -1.788590473319077,
+  "turnover": 28.466941932167046,
+  "decisionAccuracy": 33.33333333333333,
+  "macroF1": 0.1818181818181818,
+  "ece": 0.43,
+  "lookaheadViolations": 0,
+  "totalTrades": 9,
+  "totalDecisions": 9,
+  "llm_mode": "live",
+  "promptTokens": 18031,
+  "completionTokens": 23808,
+  "totalTokens": 41839,
+  "totalCost": 0.02944661
+}

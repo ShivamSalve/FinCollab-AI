@@ -1,0 +1,16 @@
+run_id,label,start_date,end_date,tickers,rebalance_frequency,llm_model_name,temperature,seed,LOOKAHEAD_VIOLATION_count,number_of_decisions,total_tokens,estimated_cost,avg_latency_per_decision_ms,completion_status
+run_2026-10-10T14-49-55-931Z_full_system,full_system,2025-10-01,2025-12-31,AAPL;MSFT;NVDA,monthly,llama-3.3-70b-versatile,0.1,42,0,0,0,$0.00,N/A,partial
+run_2026-10-10T14-49-55-934Z_no_supervisor,no_supervisor,2025-10-01,2025-12-31,AAPL;MSFT;NVDA,monthly,llama-3.3-70b-versatile,0.1,42,0,0,0,$0.00,N/A,partial
+run_2026-10-10T14-49-55-935Z_no_rag,no_rag,2025-10-01,2025-12-31,AAPL;MSFT;NVDA,monthly,llama-3.3-70b-versatile,0.1,42,0,0,0,$0.00,N/A,partial
+run_2026-10-10T14-49-55-937Z_no_personalization,no_personalization,2025-10-01,2025-12-31,AAPL;MSFT;NVDA,monthly,llama-3.3-70b-versatile,0.1,42,0,0,0,$0.00,N/A,partial
+run_2026-10-10T14-49-55-938Z_single_agent,single_agent,2025-10-01,2025-12-31,AAPL;MSFT;NVDA,monthly,llama-3.3-70b-versatile,0.1,42,0,0,0,$0.00,N/A,partial
+run_2026-10-14T13-57-33-580Z_full_system,full_system,2025-10-01,2026-01-01,AAPL;MSFT;NVDA,monthly,llama-3.3-70b-versatile,0.1,42,0,9,0,$0.00,N/A,completed
+run_2026-10-14T14-07-36-427Z_spy_buy_and_hold,spy_buy_and_hold,2025-10-01,2026-01-01,SPY,monthly,llama-3.3-70b-versatile,0.1,42,0,1,0,$0.00,N/A,completed
+run_2026-10-14T14-07-37-340Z_equal_weight,equal_weight,2025-10-01,2026-01-01,AAPL;MSFT;NVDA,monthly,llama-3.3-70b-versatile,0.1,42,0,9,0,$0.00,N/A,completed
+run_2026-10-14T14-07-37-944Z_sma_crossover,sma_crossover,2025-10-01,2026-01-01,AAPL;MSFT;NVDA,monthly,llama-3.3-70b-versatile,0.1,42,0,9,0,$0.00,N/A,completed
+run_2026-10-14T14-07-38-716Z_rsi_momentum,rsi_momentum,2025-10-01,2026-01-01,AAPL;MSFT;NVDA,monthly,llama-3.3-70b-versatile,0.1,42,0,9,0,$0.00,N/A,completed
+run_2026-10-14T14-15-23-143Z_spy_buy_and_hold,spy_buy_and_hold,2025-10-01,2026-01-01,SPY,monthly,llama-3.3-70b-versatile,0.1,42,0,1,0,$0.00,N/A,completed
+run_2026-10-14T14-15-25-342Z_equal_weight,equal_weight,2025-10-01,2026-01-01,AAPL;MSFT;NVDA,monthly,llama-3.3-70b-versatile,0.1,42,0,9,0,$0.00,N/A,completed
+run_2026-10-14T14-15-26-440Z_sma_crossover,sma_crossover,2025-10-01,2026-01-01,AAPL;MSFT;NVDA,monthly,llama-3.3-70b-versatile,0.1,42,0,9,0,$0.00,N/A,completed
+run_2026-10-14T14-15-27-524Z_rsi_momentum,rsi_momentum,2025-10-01,2026-01-01,AAPL;MSFT;NVDA,monthly,llama-3.3-70b-versatile,0.1,42,0,9,0,$0.00,N/A,completed
+run_2026-10-14T14-31-41-524Z_full_system,full_system,2025-10-01,2025-11-03,AAPL,monthly,openai/gpt-oss-120b,0.1,42,0,2,7805,$0.0056,N/A,completed

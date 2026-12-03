@@ -1,0 +1,22 @@
+{
+  "key": "0d7dec480da100d77ba730592c50b434a19b4220e669174c04dfd872a30822d6",
+  "agent": "Scenario",
+  "ticker": "AAPL",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "PASS_COUNT: 1  \nVERDICT: SELL  \nANALYSIS: AAPL benefits strongly from a tech capex surge (+12.6%) but is adversely affected by both a Fed rate spike (‑2.9%) and a stagflation supply shock (‑5.8%). With only one of three stress scenarios showing resilience, the overall risk profile leans toward a negative outlook.",
+  "usage": {
+    "queue_time": 0.387936731,
+    "prompt_tokens": 212,
+    "prompt_time": 0.033849888,
+    "completion_tokens": 356,
+    "completion_time": 0.752198426,
+    "total_tokens": 568,
+    "total_time": 0.786048314,
+    "completion_tokens_details": {
+      "reasoning_tokens": 267
+    }
+  }
+}

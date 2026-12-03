@@ -1,0 +1,22 @@
+{
+  "key": "2d5ffa0eae809a779f6c906531ec6d6078285cdf72b89ba42338d67d7fcda7d5",
+  "agent": "Supervisor",
+  "ticker": "AAPL",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "RECOMMENDATION: HOLD  \nCONFIDENCE: 71  \nCONTRADICTION: Fundamental analysis recommends BUY based on a $300 intrinsic value, while scenario analysis flags a SELL due to adverse macro‑stress outcomes and technical analysis signals overbought conditions, creating a clash between long‑term valuation and short‑term risk.  \nRATIONALE: The strong cash‑flow fundamentals support a bullish valuation, but the negative stress‑scenario outlook and overbought technical indicators suggest potential near‑term downside, leading to a neutral hold stance.",
+  "usage": {
+    "queue_time": 0.393786468,
+    "prompt_tokens": 604,
+    "prompt_time": 0.032359717,
+    "completion_tokens": 344,
+    "completion_time": 0.720111853,
+    "total_tokens": 948,
+    "total_time": 0.75247157,
+    "completion_tokens_details": {
+      "reasoning_tokens": 226
+    }
+  }
+}

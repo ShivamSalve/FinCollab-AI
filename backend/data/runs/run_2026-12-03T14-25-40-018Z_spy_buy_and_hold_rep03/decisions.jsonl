@@ -1,0 +1,1 @@
+{"date":"2025-10-01","ticker":"SPY","recommendation":"BUY","confidence":100,"rationale":"Benchmark Buy & Hold: allocate 100% portfolio capital to SPY ETF at inception.","specialistOutputs":{"baseline":"SPY_buy_and_hold"},"supervisorAudit":{"strategy":"SPY_buy_and_hold","lookaheadViolations":0},"citations":[],"forwardReturn":0.020151051622620215}

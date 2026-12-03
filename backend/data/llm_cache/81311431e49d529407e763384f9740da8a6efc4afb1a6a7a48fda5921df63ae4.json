@@ -1,0 +1,22 @@
+{
+  "key": "81311431e49d529407e763384f9740da8a6efc4afb1a6a7a48fda5921df63ae4",
+  "agent": "Scenario",
+  "ticker": "NVDA",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "PASS_COUNT: 1  \nVERDICT: SELL  \nANALYSIS: NVDA’s high beta (1.45) magnifies downside moves, resulting in a –4.1% loss under a Fed rate spike and an –8.0% loss in a stagflation supply shock, showing sensitivity to adverse macro environments. Only the tech‑capex surge scenario produces a positive impact (+17.4%), so overall resilience is limited.",
+  "usage": {
+    "queue_time": 0.270948023,
+    "prompt_tokens": 212,
+    "prompt_time": 0.075025176,
+    "completion_tokens": 411,
+    "completion_time": 0.856971566,
+    "total_tokens": 623,
+    "total_time": 0.931996742,
+    "completion_tokens_details": {
+      "reasoning_tokens": 312
+    }
+  }
+}

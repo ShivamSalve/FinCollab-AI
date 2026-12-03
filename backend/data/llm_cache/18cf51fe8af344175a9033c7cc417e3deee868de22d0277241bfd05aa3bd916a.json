@@ -1,0 +1,22 @@
+{
+  "key": "18cf51fe8af344175a9033c7cc417e3deee868de22d0277241bfd05aa3bd916a",
+  "agent": "Fundamental",
+  "ticker": "MSFT",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: SELL  \nSCORE: 35  \nANALYSIS: Projected revenue growth for Microsoft through 2025 remains solid at roughly 5‑6% CAGR, but a discounted cash flow model using current free‑cash‑flow trends and a 7% WACC yields an intrinsic value near $380 per share, well below the $486.74 market price. The sizable gap between intrinsic value and market price suggests the stock is overvalued at the current level.",
+  "usage": {
+    "queue_time": 0.213345554,
+    "prompt_tokens": 157,
+    "prompt_time": 0.006997008,
+    "completion_tokens": 398,
+    "completion_time": 0.832858045,
+    "total_tokens": 555,
+    "total_time": 0.839855053,
+    "completion_tokens_details": {
+      "reasoning_tokens": 291
+    }
+  }
+}

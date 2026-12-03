@@ -1,0 +1,22 @@
+{
+  "key": "7e06641809a3eefbc0e9b77bbfd1d413c4e9bd970e98807a38011eb82e452e32",
+  "agent": "Fundamental",
+  "ticker": "AAPL",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "**VERDICT:** HOLD  \n**SCORE:** 71  \n\n**ANALYSIS:** A discounted‑cash‑flow model using Apple’s FY 2025 annualized revenue (~$343 bn), a 5 % near‑term growth rate, a 25 % free‑cash‑flow conversion, and a 6 % weighted‑average cost of capital yields an intrinsic equity value of roughly **$210 – $230 per share**, well below the current market price of $255.45, implying limited upside but also a sizable margin of safety that does not justify a strong buy recommendation; the company’s solid 5 % YoY revenue growth, record services revenue, and favorable industry capex trends support a neutral stance.",
+  "usage": {
+    "queue_time": 0.159003638,
+    "prompt_tokens": 325,
+    "prompt_time": 0.01700232,
+    "completion_tokens": 1597,
+    "completion_time": 3.3363097,
+    "total_tokens": 1922,
+    "total_time": 3.35331202,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1435
+    }
+  }
+}

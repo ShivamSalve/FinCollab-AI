@@ -1,0 +1,22 @@
+{
+  "key": "5ba3fd9cd9c1fc6c72334001ba1e763ada6fee0c850b6680ae65ab94de07db45",
+  "agent": "Fundamental",
+  "ticker": "AAPL",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "VERDICT: SELL  \nSCORE: 42  \nANALYSIS: A modest 5% YoY revenue expansion and a stable gross margin of 46.3% generate an estimated free‑cash‑flow‑to‑firm of roughly $75 bn for FY 2025, which under a 8% WACC and 2.5% terminal growth yields an intrinsic equity value near $85 per share—well below the current $283 market price. While services revenue remains a bright spot, the broader semiconductor‑driven capex environment does not offset the limited upside, suggesting the stock is materially overvalued.",
+  "usage": {
+    "queue_time": 0.369799167,
+    "prompt_tokens": 325,
+    "prompt_time": 0.0155819,
+    "completion_tokens": 1154,
+    "completion_time": 2.403952565,
+    "total_tokens": 1479,
+    "total_time": 2.419534465,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1016
+    }
+  }
+}

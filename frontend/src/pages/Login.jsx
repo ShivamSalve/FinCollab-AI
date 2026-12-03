@@ -39,6 +39,26 @@ const Login = ({ setUser }) => {
       height: '100vh', 
       backgroundColor: 'var(--bg-deep)'
     }}>
+      <div
+        role="note"
+        aria-label="Research prototype disclaimer"
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 20,
+          padding: '9px 16px',
+          textAlign: 'center',
+          color: '#713f12',
+          background: '#fef3c7',
+          borderBottom: '1px solid #f59e0b',
+          fontSize: '12px',
+          fontWeight: 600
+        }}
+      >
+        Research prototype, not investment advice. Paper-trading simulation only; no real trades are placed.
+      </div>
       <div className="card glassmorphism" style={{ width: '400px', padding: '40px' }}>
         <h2 className="modal-title" style={{ textAlign: 'center', marginBottom: '20px' }}>
           {isLogin ? 'Axia Login' : 'Axia Sign Up'}

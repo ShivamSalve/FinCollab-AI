@@ -1,0 +1,7 @@
+rebalance_date,agent,credibility_weight,update_mode,notes
+2025-10-01,marketData,1.0000,initial_prior,"Initialized prior weight 1.0 across specialist desks"
+2025-10-01,fundamental,1.0000,initial_prior,"Initialized prior weight 1.0 across specialist desks"
+2025-10-01,technical,1.0000,initial_prior,"Initialized prior weight 1.0 across specialist desks"
+2025-10-01,newsSentiment,1.0000,initial_prior,"Initialized prior weight 1.0 across specialist desks"
+2025-10-01,risk,1.0000,initial_prior,"Initialized prior weight 1.0 across specialist desks"
+2025-10-01,scenario,1.0000,initial_prior,"Initialized prior weight 1.0 across specialist desks"

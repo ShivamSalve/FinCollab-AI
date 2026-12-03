@@ -35,6 +35,20 @@ const Layout = ({ children, user, setUser }) => {
           toggleProfile={() => { setProfileOpen(!profileOpen); setNotificationOpen(false); }} 
           toggleNotifications={() => { setNotificationOpen(!notificationOpen); setProfileOpen(false); }}
         />
+        <div
+          role="note"
+          aria-label="Research prototype disclaimer"
+          style={{
+            padding: '8px 18px',
+            color: '#713f12',
+            background: '#fef3c7',
+            borderBottom: '1px solid #f59e0b',
+            fontSize: '12px',
+            fontWeight: 600
+          }}
+        >
+          Research prototype, not investment advice. Paper-trading simulation only; no real trades are placed.
+        </div>
         {children}
       </main>
 

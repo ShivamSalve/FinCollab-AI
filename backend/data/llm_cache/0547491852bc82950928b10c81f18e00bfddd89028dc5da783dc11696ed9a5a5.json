@@ -1,0 +1,22 @@
+{
+  "key": "0547491852bc82950928b10c81f18e00bfddd89028dc5da783dc11696ed9a5a5",
+  "agent": "Fundamental",
+  "ticker": "MSFT",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: SELL  \nSCORE: 38  \nANALYSIS: A DCF model using projected 6‑7% revenue growth, a 35% operating margin and a 70% free‑cash‑flow conversion yields an intrinsic equity value of roughly $380‑$410 per share, well below the $519.71 market price. With modest growth prospects and a high discount rate, the stock appears significantly overvalued, supporting a sell recommendation.",
+  "usage": {
+    "queue_time": 0.213229596,
+    "prompt_tokens": 157,
+    "prompt_time": 0.011003348,
+    "completion_tokens": 626,
+    "completion_time": 1.311143931,
+    "total_tokens": 783,
+    "total_time": 1.322147279,
+    "completion_tokens_details": {
+      "reasoning_tokens": 523
+    }
+  }
+}

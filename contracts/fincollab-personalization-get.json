@@ -1,0 +1,20 @@
+{
+  "id": "fincollab-personalization-get",
+  "method": "GET",
+  "url": "/api/fincollab/personalization",
+  "requestBody": null,
+  "responseExamples": [
+    {
+      "status": 200,
+      "example": {
+        "goals": "Long-term Capital Growth & Tech Outperformance",
+        "riskTolerance": "Moderate-Aggressive",
+        "maxPositionWeight": 18,
+        "esgPreference": "Low Carbon / Clean Energy Preference",
+        "investmentHorizon": "6-12 Months",
+        "cashBuffer": 15
+      },
+      "source": "captured"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "key": "5ddf57ef76c6d9413d10249dee346923305315d498470496f7840ab5ae4349f8",
+  "agent": "Scenario",
+  "ticker": "MSFT",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "PASS_COUNT: 2  \nVERDICT: HOLD  \nANALYSIS: Adjusting the estimated asset impacts by MSFT’s beta of 1.15 yields –3.68 % for the Fed rate spike, +15.87 % for the tech‑capex surge, and –7.25 % for the stagflation shock; the first two scenarios stay within a tolerable volatility band while the third exceeds it, resulting in two resilient outcomes out of three. Consequently, the mixed resilience profile suggests a neutral stance rather than a clear‑cut buy or sell.",
+  "usage": {
+    "queue_time": 0.159602994,
+    "prompt_tokens": 212,
+    "prompt_time": 0.008508961,
+    "completion_tokens": 401,
+    "completion_time": 0.852198185,
+    "total_tokens": 613,
+    "total_time": 0.860707146,
+    "completion_tokens_details": {
+      "reasoning_tokens": 274
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "key": "af41c19c9bf31c85d1562d521a944303e3d735d86ce138a86629ab2f986f0876",
+  "agent": "Fundamental",
+  "ticker": "AAPL",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "**VERDICT:** HOLD  \n**SCORE:** 55  \n\n**ANALYSIS:** ADCF modeling using FY 2025 annualized revenue (~$350 B) growing 4‑5% YoY, a stable operating margin (~30%) and a 25% free‑cash‑flow‑to‑revenue conversion yields an intrinsic value of roughly **$115‑$130 per share**, well below the current price of $283.10, implying the market is pricing in higher‑than‑historical growth and margin expansion driven by services and hyperscaler‑related silicon demand; however, the company’s solid cash generation, record services revenue, and favorable capex environment support a neutral stance rather than a clear buy or sell.",
+  "usage": {
+    "queue_time": 0.38025265,
+    "prompt_tokens": 325,
+    "prompt_time": 0.020971732,
+    "completion_tokens": 1742,
+    "completion_time": 3.673003499,
+    "total_tokens": 2067,
+    "total_time": 3.693975231,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1583
+    }
+  }
+}

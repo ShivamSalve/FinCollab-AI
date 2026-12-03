@@ -1,0 +1,6 @@
+"System","Cumulative return (%)","Annualised return (%)","Sharpe ratio","Max drawdown (%)","Accuracy / F1"
+"FinCollab AI (full)","-0.33%","-1.85%","-1.70","-1.79%","33.3% / 0.18"
+"Single-agent LLM","-0.57%","-3.20%","-0.84","-4.33%","22.2% / 0.19"
+"Rule-based indicators (RSI)","0.56%","3.22%","-0.20","-3.65%","44.4% / 0.44"
+"Rule-based indicators (SMA)","-0.10%","-0.55%","-0.15","-9.56%","33.3% / 0.12"
+"Buy-and-hold S&P 500","2.01%","12.01%","0.38","-5.05%","n/a"

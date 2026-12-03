@@ -1,0 +1,22 @@
+{
+  "key": "c7f65559c84e0a1fee3ccd9e094fe0fbabeb349d020b1c6a00572771fa44ac6e",
+  "agent": "Scenario",
+  "ticker": "MSFT",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "PASS_COUNT: 2  \nVERDICT: BUY  \nANALYSIS: Microsoft’s beta of 1.15 modestly amplifies market movements, yet the projected -3.2% loss from a Fed rate spike remains within a tolerable range, and the +13.8% gain from a tech‑capex surge more than offsets the downside. The -6.3% hit from a stagflation‑driven supply shock exceeds the acceptable loss threshold, but with two out of three scenarios showing resilience, the overall outlook stays bullish.",
+  "usage": {
+    "queue_time": 0.309292765,
+    "prompt_tokens": 212,
+    "prompt_time": 0.008572409,
+    "completion_tokens": 312,
+    "completion_time": 0.661468132,
+    "total_tokens": 524,
+    "total_time": 0.670040541,
+    "completion_tokens_details": {
+      "reasoning_tokens": 192
+    }
+  }
+}

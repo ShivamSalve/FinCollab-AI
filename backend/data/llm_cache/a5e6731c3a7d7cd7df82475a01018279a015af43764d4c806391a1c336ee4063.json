@@ -1,0 +1,22 @@
+{
+  "key": "a5e6731c3a7d7cd7df82475a01018279a015af43764d4c806391a1c336ee4063",
+  "agent": "Fundamental",
+  "ticker": "AAPL",
+  "date": "2025-11-03",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: BUY  \nSCORE: 78  \nANALYSIS: Our DCF model, assuming an 8% discount rate, 2.5% terminal growth and modest cash‑flow expansion, yields an intrinsic value of roughly $310 per share, indicating a ~15% discount to the current $269 price. Combined with an expected 4‑5% revenue CAGR driven by services and wearables, the upside potential supports a BUY recommendation.",
+  "usage": {
+    "queue_time": 0.212183537,
+    "prompt_tokens": 157,
+    "prompt_time": 0.00670958,
+    "completion_tokens": 500,
+    "completion_time": 1.065727856,
+    "total_tokens": 657,
+    "total_time": 1.072437436,
+    "completion_tokens_details": {
+      "reasoning_tokens": 399
+    }
+  }
+}

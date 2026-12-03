@@ -1,0 +1,22 @@
+{
+  "key": "ecc8b1b6f21dd2dcbcd28752871875a6440c3484fa2f63fb70d6f30386140652",
+  "agent": "Fundamental",
+  "ticker": "AAPL",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: HOLD  \nSCORE: 62  \nANALYSIS: Using a DCF anchored on FY 2025 annualized revenue of ≈ $340 bn (Q3 $85.8 bn × 4) with 5 % YoY growth, a 30 % free‑cash‑flow conversion, a WACC of 8 % and a 2.5 % terminal growth rate yields an intrinsic equity value of roughly $127 per share, well below the current $255.45 market price. While Apple’s services momentum and the $210 bn hyperscaler capex tailwind support continued cash‑flow strength, the gap between intrinsic and market price suggests limited upside, justifying a neutral (hold) stance.",
+  "usage": {
+    "queue_time": 0.304590375,
+    "prompt_tokens": 325,
+    "prompt_time": 0.017370646,
+    "completion_tokens": 1868,
+    "completion_time": 3.939957896,
+    "total_tokens": 2193,
+    "total_time": 3.957328542,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1701
+    }
+  }
+}

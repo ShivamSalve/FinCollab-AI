@@ -1,0 +1,32 @@
+{
+  "id": "fincollab-rag-ingest",
+  "method": "POST",
+  "url": "/api/fincollab/rag/documents",
+  "requestBody": {
+    "title": "Contract Snapshot Test Document",
+    "ticker": "NVDA",
+    "type": "Research Note",
+    "summary": "Contract example only"
+  },
+  "responseExamples": [
+    {
+      "status": 201,
+      "example": {
+        "msg": "Document indexed successfully into RAG store",
+        "document": {
+          "id": "doc-1796220115110",
+          "title": "Contract Snapshot Test Document",
+          "ticker": "NVDA",
+          "type": "Research Note",
+          "source": "Custom Upload",
+          "date": "2026-12-02",
+          "chunks": 173,
+          "embeddingModel": "text-embedding-3-large",
+          "confidence": 97.5,
+          "summary": "Contract example only"
+        }
+      },
+      "source": "captured"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "key": "d445065ddd0575b99d52d41a15950037693342ece4660fbe293959cbd8f43a9d",
+  "agent": "Risk",
+  "ticker": "AAPL",
+  "date": "2025-11-03",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: HOLD  \nSCORE: 65  \nANALYSIS: A 95 % parametric VaR of –1.97 % indicates that the worst‑case loss over the horizon is modest, while a beta of 1.05 signals only slightly higher sensitivity to market moves than the S&P 500. Consequently, AAPL’s downside tail‑risk is limited enough to merit a neutral stance rather than an aggressive buy or sell.",
+  "usage": {
+    "queue_time": 0.345811857,
+    "prompt_tokens": 168,
+    "prompt_time": 0.008209309,
+    "completion_tokens": 299,
+    "completion_time": 0.624750004,
+    "total_tokens": 467,
+    "total_time": 0.632959313,
+    "completion_tokens_details": {
+      "reasoning_tokens": 198
+    }
+  }
+}

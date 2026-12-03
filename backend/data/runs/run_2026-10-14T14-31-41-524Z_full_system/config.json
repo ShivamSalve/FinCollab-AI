@@ -1,0 +1,19 @@
+{
+  "tickers": [
+    "AAPL"
+  ],
+  "startDate": "2025-10-01",
+  "endDate": "2025-11-03",
+  "rebalanceFrequency": "monthly",
+  "initialCapital": 100000,
+  "transactionCostBps": 10,
+  "slippageBps": 5,
+  "personalization": {
+    "maxPositionWeight": 18,
+    "minCashBuffer": 15,
+    "riskTolerance": "Moderate"
+  },
+  "ablations": {},
+  "seed": 42,
+  "modelName": "openai/gpt-oss-120b"
+}

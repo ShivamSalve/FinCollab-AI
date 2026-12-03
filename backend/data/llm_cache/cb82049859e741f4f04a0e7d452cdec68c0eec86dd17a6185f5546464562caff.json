@@ -1,0 +1,22 @@
+{
+  "key": "cb82049859e741f4f04a0e7d452cdec68c0eec86dd17a6185f5546464562caff",
+  "agent": "Risk",
+  "ticker": "MSFT",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "VERDICT: HOLD  \nSCORE: 65  \nANALYSIS: A 95% parametric VaR of –2.19% indicates modest downside risk over the horizon, while a beta of 1.15 suggests the stock is slightly more volatile than the market. Given the risk level is well within the 18% single‑stock exposure limit, the position is acceptable but does not present a compelling upside catalyst to merit a buy recommendation.",
+  "usage": {
+    "queue_time": 0.370225281,
+    "prompt_tokens": 168,
+    "prompt_time": 0.007149827,
+    "completion_tokens": 298,
+    "completion_time": 0.631622548,
+    "total_tokens": 466,
+    "total_time": 0.638772375,
+    "completion_tokens_details": {
+      "reasoning_tokens": 198
+    }
+  }
+}

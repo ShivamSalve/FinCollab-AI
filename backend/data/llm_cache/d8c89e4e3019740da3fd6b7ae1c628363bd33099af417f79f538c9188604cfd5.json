@@ -1,0 +1,22 @@
+{
+  "key": "d8c89e4e3019740da3fd6b7ae1c628363bd33099af417f79f538c9188604cfd5",
+  "agent": "Scenario",
+  "ticker": "NVDA",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "PASS_COUNT: 1  \nVERDICT: SELL  \nANALYSIS: NVDA’s high beta (1.45) amplifies downside shocks, turning the Fed rate spike and stagflation supply shock into projected declines of roughly ‑6% and ‑12% respectively, which breaches typical resilience thresholds. Only the tech‑capex surge yields a strong upside (+25% projected), but the net exposure to adverse macro conditions suggests the stock is not sufficiently resilient.",
+  "usage": {
+    "queue_time": 0.316004642,
+    "prompt_tokens": 212,
+    "prompt_time": 0.011558627,
+    "completion_tokens": 406,
+    "completion_time": 0.851094648,
+    "total_tokens": 618,
+    "total_time": 0.862653275,
+    "completion_tokens_details": {
+      "reasoning_tokens": 302
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@fincollab/pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/pipeline.ts"
+  },
+  "dependencies": {
+    "@fincollab/agents": "workspace:*",
+    "@fincollab/supervisor": "workspace:*"
+  }
+}

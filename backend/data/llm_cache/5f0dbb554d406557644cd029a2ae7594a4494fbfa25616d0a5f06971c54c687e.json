@@ -1,0 +1,22 @@
+{
+  "key": "5f0dbb554d406557644cd029a2ae7594a4494fbfa25616d0a5f06971c54c687e",
+  "agent": "Risk",
+  "ticker": "AAPL",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: BUY  \nSCORE: 72  \nANALYSIS: A 95% parametric VaR of –1.82% indicates modest downside risk over the horizon, while a beta of 1.05 suggests only a slight excess volatility relative to the market. Given the low tail‑risk and the absence of a position‑size constraint, the risk‑adjusted outlook for AAPL remains favorable.",
+  "usage": {
+    "queue_time": 0.212895734,
+    "prompt_tokens": 168,
+    "prompt_time": 0.008297523,
+    "completion_tokens": 227,
+    "completion_time": 0.475096346,
+    "total_tokens": 395,
+    "total_time": 0.483393869,
+    "completion_tokens_details": {
+      "reasoning_tokens": 134
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "fincollab-rag-list",
+  "method": "GET",
+  "url": "/api/fincollab/rag/documents",
+  "requestBody": null,
+  "responseExamples": [
+    {
+      "status": 200,
+      "example": {
+        "totalCount": 6,
+        "documents": [
+          {
+            "id": "doc-1",
+            "title": "NVIDIA Form 10-K Annual Report (FY 2025/2026)",
+            "ticker": "NVDA",
+            "type": "SEC 10-K Filing",
+            "source": "SEC EDGAR",
+            "date": "2026-02-28",
+            "chunks": 1420,
+            "embeddingModel": "text-embedding-3-large",
+            "confidence": 99.2,
+            "summary": "Comprehensive annual financial disclosures, Data Center segment revenue breakdown (+112% YoY), Blackwell architecture GPU gross margins (74.8%), and supply chain dependencies on TSMC CoWoS packaging."
+          }
+        ]
+      },
+      "source": "captured"
+    }
+  ]
+}

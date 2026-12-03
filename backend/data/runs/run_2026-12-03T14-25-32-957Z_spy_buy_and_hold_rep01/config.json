@@ -1,0 +1,14 @@
+{
+  "tickers": [
+    "SPY"
+  ],
+  "startDate": "2025-10-01",
+  "endDate": "2026-01-01",
+  "initialCapital": 100000,
+  "transactionCostBps": 10,
+  "slippageBps": 5,
+  "riskFreeRate": 0.04,
+  "rebalanceFrequency": "monthly",
+  "seed": 42,
+  "replicate": 1
+}

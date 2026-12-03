@@ -1,0 +1,15 @@
+{
+  "cumulativeReturn": 2.007596375058946,
+  "annualizedReturn": 12.01238101169908,
+  "volatility": 12.558978258531134,
+  "sharpeRatio": 0.37670527467517473,
+  "sortinoRatio": 0.5044465582772523,
+  "maxDrawdown": -5.052967741598825,
+  "turnover": 99.5252351852417,
+  "decisionAccuracy": null,
+  "macroF1": null,
+  "ece": null,
+  "lookaheadViolations": 0,
+  "totalTrades": 1,
+  "totalDecisions": 1
+}

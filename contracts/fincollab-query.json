@@ -1,0 +1,17 @@
+{
+  "id": "fincollab-query",
+  "method": "POST",
+  "url": "/api/fincollab/query",
+  "requestBody": {
+    "query": "Analyze the company with no ticker"
+  },
+  "responseExamples": [
+    {
+      "status": 400,
+      "example": {
+        "msg": "Specify a valid ticker symbol to run the analysis."
+      },
+      "source": "captured"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "key": "c4ac4efac09ec0017ef4e4e7bd4ab7a2be76f288a39e158856ee5e3f11277a0f",
+  "agent": "Technical",
+  "ticker": "MSFT",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "**VERDICT:** HOLD  \n**SCORE:** 55  \n**ANALYSIS:** MSFT is trading below its 50‑day moving average, indicating short‑term weakness, but remains above the 200‑day moving average, preserving its longer‑term bullish bias. The 14‑day RSI at 38.4 suggests modest downside momentum without reaching oversold territory, supporting a neutral stance.",
+  "usage": {
+    "queue_time": 0.15870434,
+    "prompt_tokens": 174,
+    "prompt_time": 0.008587155,
+    "completion_tokens": 237,
+    "completion_time": 0.497721912,
+    "total_tokens": 411,
+    "total_time": 0.506309067,
+    "completion_tokens_details": {
+      "reasoning_tokens": 146
+    }
+  }
+}

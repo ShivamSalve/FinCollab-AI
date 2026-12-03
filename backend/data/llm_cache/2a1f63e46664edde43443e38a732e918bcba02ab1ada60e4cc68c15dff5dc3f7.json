@@ -1,0 +1,22 @@
+{
+  "key": "2a1f63e46664edde43443e38a732e918bcba02ab1ada60e4cc68c15dff5dc3f7",
+  "agent": "Fundamental",
+  "ticker": "AAPL",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: BUY  \nSCORE: 78  \nANALYSIS: Based on Apple’s historically strong cash‑flow generation, a multi‑stage DCF using projected 2025‑2029 free‑cash‑flow growth of 5‑6% and a terminal growth rate of 2.5% yields an intrinsic value of roughly $300 per share, comfortably above the current $255.45 price. Revenue is expected to expand 4‑5% annually through 2029, driven by services, wearables, and incremental iPhone upgrades, supporting the upside potential.",
+  "usage": {
+    "queue_time": 0.401080068,
+    "prompt_tokens": 157,
+    "prompt_time": 0.041232908,
+    "completion_tokens": 355,
+    "completion_time": 0.745692811,
+    "total_tokens": 512,
+    "total_time": 0.786925719,
+    "completion_tokens_details": {
+      "reasoning_tokens": 228
+    }
+  }
+}

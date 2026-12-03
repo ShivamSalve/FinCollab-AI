@@ -1,0 +1,42 @@
+{
+  "id": "market-quote",
+  "method": "GET",
+  "url": "/api/market/quote/NVDA",
+  "requestBody": null,
+  "responseExamples": [
+    {
+      "status": 200,
+      "example": {
+        "ticker": "NVDA",
+        "name": "NVIDIA Corporation",
+        "price": 156.67,
+        "previousClose": 152.55,
+        "change": 4.12,
+        "changePct": "2.70",
+        "volume": 232233063,
+        "avgVolume": 190794062,
+        "marketCap": 3783110426624,
+        "fiftyTwoWeekHigh": 243.37,
+        "fiftyTwoWeekLow": 124.5,
+        "beta": 2.247,
+        "peRatio": 16.388075,
+        "forwardPE": 9.434951,
+        "dividendYield": "0.64",
+        "eps": 9.56,
+        "currency": "USD",
+        "exchangeName": "NasdaqGS",
+        "marketState": "PRE",
+        "timestamp": "2026-12-02T14:01:53.641Z"
+      },
+      "source": "captured"
+    },
+    {
+      "status": 500,
+      "example": {
+        "error": "Could not fetch market data",
+        "detail": "provider error"
+      },
+      "source": "route error shape"
+    }
+  ]
+}

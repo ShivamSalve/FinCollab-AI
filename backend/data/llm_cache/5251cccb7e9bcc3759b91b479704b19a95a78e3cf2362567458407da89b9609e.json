@@ -1,0 +1,22 @@
+{
+  "key": "5251cccb7e9bcc3759b91b479704b19a95a78e3cf2362567458407da89b9609e",
+  "agent": "Scenario",
+  "ticker": "AAPL",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "PASS_COUNT: 2  \nVERDICT: HOLD  \nANALYSIS: AAPL’s beta of 1.05 means it modestly amplifies market‑wide shocks, yet the projected –2.9% loss from a Fed rate hike and the +12.6% gain from a tech capex surge stay within a reasonable resilience band. The –5.8% decline under a stagflation supply shock exceeds a typical 5% tolerance, indicating vulnerability in severe inflationary environments and supporting a neutral (hold) stance.",
+  "usage": {
+    "queue_time": 0.36927978,
+    "prompt_tokens": 212,
+    "prompt_time": 0.009804728,
+    "completion_tokens": 386,
+    "completion_time": 0.811275721,
+    "total_tokens": 598,
+    "total_time": 0.821080449,
+    "completion_tokens_details": {
+      "reasoning_tokens": 269
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "key": "8edc49deefa0d67aefd6e83a62272d71587718b02c267c32b5cd2cd3afa4c404",
+  "agent": "Fundamental",
+  "ticker": "NVDA",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "**VERDICT:** SELL  \n**SCORE:** 28  \n\n**ANALYSIS:** A DCF using a 10 % WACC, a 3 % terminal growth rate and a conservative free‑cash‑flow conversion of 30‑40 % of revenue yields an intrinsic equity value of roughly **$70‑$100 per share**, well below the current market price of **$179.92**. While NVDA’s FY2025‑FY2026 revenue surged **122 % YoY** to $30 bn, the growth trajectory is expected to moderate to ~40 % in FY2027 and ~20 % thereafter, implying that the present valuation is driven more by speculative expectations than by sustainable cash‑flow fundamentals.",
+  "usage": {
+    "queue_time": 0.607756301,
+    "prompt_tokens": 321,
+    "prompt_time": 0.015898969,
+    "completion_tokens": 1115,
+    "completion_time": 2.352192752,
+    "total_tokens": 1436,
+    "total_time": 2.368091721,
+    "completion_tokens_details": {
+      "reasoning_tokens": 952
+    }
+  }
+}

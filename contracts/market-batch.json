@@ -1,0 +1,28 @@
+{
+  "id": "market-batch",
+  "method": "GET",
+  "url": "/api/market/batch?tickers=%5EGSPC,NVDA",
+  "requestBody": null,
+  "responseExamples": [
+    {
+      "status": 200,
+      "example": [
+        {
+          "ticker": "^GSPC",
+          "price": 7404.2,
+          "change": 59.470215,
+          "changePct": 0.8096991
+        }
+      ],
+      "source": "captured"
+    },
+    {
+      "status": 500,
+      "example": {
+        "error": "Could not fetch market data",
+        "detail": "provider error"
+      },
+      "source": "route error shape"
+    }
+  ]
+}

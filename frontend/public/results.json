@@ -1,0 +1,154 @@
+{
+  "window": {
+    "start": "2025-10-01",
+    "end": "2026-01-01"
+  },
+  "universe": [
+    "AAPL",
+    "MSFT",
+    "NVDA"
+  ],
+  "runs": 5,
+  "n_decisions": 9,
+  "risk_free_rate": 0.04,
+  "risk_free_rate_units": "annualized decimal",
+  "backtest_model": "openai/gpt-oss-120b",
+  "repeatability": {
+    "seed": 42,
+    "sameSeedAcrossRepeats": true
+  },
+  "systems": [
+    {
+      "name": "FinCollab AI (full)",
+      "n_decisions": {
+        "mean": 9,
+        "sd": 0
+      },
+      "cum_return": {
+        "mean": -0.32733117748145946,
+        "sd": 0
+      },
+      "ann_return": {
+        "mean": -1.8537559716456322,
+        "sd": 0
+      },
+      "sharpe": {
+        "mean": -1.7033296697383211,
+        "sd": 0
+      },
+      "max_dd": {
+        "mean": -1.788590473319077,
+        "sd": 0
+      },
+      "calmar": {
+        "mean": -1.036433996098407,
+        "sd": 0
+      },
+      "accuracy": {
+        "mean": 33.33333333333333,
+        "sd": 0
+      },
+      "f1": {
+        "mean": 0.1818181818181818,
+        "sd": 0
+      }
+    },
+    {
+      "name": "Single-agent LLM",
+      "n_decisions": {
+        "mean": 9,
+        "sd": 0
+      },
+      "cum_return": {
+        "mean": -0.5684553093168762,
+        "sd": 0
+      },
+      "ann_return": {
+        "mean": -3.2010928943693613,
+        "sd": 0
+      },
+      "sharpe": {
+        "mean": -0.8437557505483548,
+        "sd": 0
+      },
+      "max_dd": {
+        "mean": -4.333549520808337,
+        "sd": 0
+      },
+      "calmar": {
+        "mean": -0.7386768926947122,
+        "sd": 0
+      },
+      "accuracy": {
+        "mean": 22.22222222222222,
+        "sd": 0
+      },
+      "f1": {
+        "mean": 0.19444444444444442,
+        "sd": 0
+      }
+    },
+    {
+      "name": "Rule-based (SMA crossover + RSI-14)",
+      "n_decisions": {
+        "mean": 9,
+        "sd": 0
+      },
+      "cum_return": {
+        "mean": 0,
+        "sd": 0
+      },
+      "ann_return": {
+        "mean": 0,
+        "sd": 0
+      },
+      "sharpe": {
+        "mean": 0,
+        "sd": 0
+      },
+      "max_dd": {
+        "mean": 0,
+        "sd": 0
+      },
+      "calmar": null,
+      "accuracy": {
+        "mean": 33.33333333333333,
+        "sd": 0
+      },
+      "f1": {
+        "mean": 0.16666666666666666,
+        "sd": 0
+      }
+    },
+    {
+      "name": "Buy-and-hold S&P 500",
+      "n_decisions": {
+        "mean": 1,
+        "sd": 0
+      },
+      "cum_return": {
+        "mean": 2.007596375058946,
+        "sd": 0
+      },
+      "ann_return": {
+        "mean": 12.01238101169908,
+        "sd": 0
+      },
+      "sharpe": {
+        "mean": 0.37670527467517473,
+        "sd": 0
+      },
+      "max_dd": {
+        "mean": -5.052967741598825,
+        "sd": 0
+      },
+      "calmar": {
+        "mean": 2.3772922421028966,
+        "sd": 0
+      },
+      "accuracy": null,
+      "f1": null
+    }
+  ],
+  "ablation": null
+}

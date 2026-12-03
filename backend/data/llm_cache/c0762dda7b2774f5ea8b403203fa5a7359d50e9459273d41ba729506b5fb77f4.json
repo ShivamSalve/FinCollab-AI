@@ -1,0 +1,22 @@
+{
+  "key": "c0762dda7b2774f5ea8b403203fa5a7359d50e9459273d41ba729506b5fb77f4",
+  "agent": "Scenario",
+  "ticker": "AAPL",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "PASS_COUNT: 2  \nVERDICT: HOLD  \nANALYSIS: AAPL’s beta of 1.05 translates to a modest –2.9% decline under a Fed rate spike, indicating limited sensitivity to higher financing costs, while a 15% tech‑capex surge drives a robust +12.6% gain. The only stress that breaches a typical resilience threshold is the stagflation supply shock, which pushes the stock down –5.8%, suggesting caution but not enough to warrant a sell recommendation.",
+  "usage": {
+    "queue_time": 0.29202334,
+    "prompt_tokens": 212,
+    "prompt_time": 0.00979309,
+    "completion_tokens": 515,
+    "completion_time": 1.079468794,
+    "total_tokens": 727,
+    "total_time": 1.089261884,
+    "completion_tokens_details": {
+      "reasoning_tokens": 400
+    }
+  }
+}

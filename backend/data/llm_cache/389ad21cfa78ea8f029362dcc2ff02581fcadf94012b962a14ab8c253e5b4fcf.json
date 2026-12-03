@@ -1,0 +1,22 @@
+{
+  "key": "389ad21cfa78ea8f029362dcc2ff02581fcadf94012b962a14ab8c253e5b4fcf",
+  "agent": "Scenario",
+  "ticker": "AAPL",
+  "date": "2025-11-03",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "PASS_COUNT: 1  \nVERDICT: HOLD  \nANALYSIS: AAPL shows resilience only under the favorable tech‑capex surge, while the rate spike and stagflation shock both generate sizable negative impacts. Despite a modest net upside (+3.9% aggregate), the limited ability to withstand adverse macro events suggests a cautious stance.",
+  "usage": {
+    "queue_time": 0.15911109,
+    "prompt_tokens": 212,
+    "prompt_time": 0.011844688,
+    "completion_tokens": 320,
+    "completion_time": 0.660174987,
+    "total_tokens": 532,
+    "total_time": 0.672019675,
+    "completion_tokens_details": {
+      "reasoning_tokens": 242
+    }
+  }
+}

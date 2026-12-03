@@ -1,0 +1,22 @@
+{
+  "key": "bb500855187d79b604301a829967a189f0385a1395aa6ba370105066a185df59",
+  "agent": "Fundamental",
+  "ticker": "AAPL",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: SELL  \nSCORE: 35  \nANALYSIS: Our DCF model—using a 5% revenue CAGR, 25% operating margin, 7% WACC and a 2.5% terminal growth rate—yields an intrinsic value of roughly $215 per share, substantially below the $283.10 market price. Although Apple’s revenue is expected to grow at a respectable 4‑5% annually, the combination of high valuation and modest growth prospects supports a sell recommendation.",
+  "usage": {
+    "queue_time": 0.044771995,
+    "prompt_tokens": 157,
+    "prompt_time": 0.009070145,
+    "completion_tokens": 552,
+    "completion_time": 1.167061642,
+    "total_tokens": 709,
+    "total_time": 1.176131787,
+    "completion_tokens_details": {
+      "reasoning_tokens": 439
+    }
+  }
+}

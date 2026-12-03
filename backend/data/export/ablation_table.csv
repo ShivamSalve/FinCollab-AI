@@ -1,0 +1,6 @@
+variant,cumulative_return,annualized_return,volatility,sharpe,sortino,max_drawdown,turnover,accuracy,macro_f1,ece
+full_system,0.26%,3.99%,1.11%,-1.0569,-1.7089,-0.24%,5.15%,50.00%,0.3333,0.3950
+no_supervisor,0.00%,0.00%,0.00%,0.0000,0.0000,0.00%,0.00%,N/A,N/A,N/A
+no_rag,0.00%,0.00%,0.00%,0.0000,0.0000,0.00%,0.00%,N/A,N/A,N/A
+no_personalization,0.00%,0.00%,0.00%,0.0000,0.0000,0.00%,0.00%,N/A,N/A,N/A
+single_agent,0.00%,0.00%,0.00%,0.0000,0.0000,0.00%,0.00%,N/A,N/A,N/A

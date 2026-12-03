@@ -1,0 +1,6 @@
+comparison,baseline_strategy,full_system_return,baseline_return,return_difference,bootstrap_95ci_return_diff,full_system_sharpe,baseline_sharpe,sharpe_difference,bootstrap_95ci_sharpe_diff,status
+full_system_vs_SPY,SPY,0.26%,2.01%,-1.75%,"[-1.75%, -1.75%]",-1.0569,0.3767,-1.4336,"[-1.4336, -1.4336]",completed_comparison
+full_system_vs_equal_weight,equal-weight,0.26%,-0.10%,0.35%,"[0.35%, 0.35%]",-1.0569,-0.1474,-0.9094,"[-0.9094, -0.9094]",completed_comparison
+full_system_vs_SMA,SMA,0.26%,-0.10%,0.35%,"[0.35%, 0.35%]",-1.0569,-0.1474,-0.9094,"[-0.9094, -0.9094]",completed_comparison
+full_system_vs_RSI,RSI,0.26%,0.56%,-0.30%,"[-0.30%, -0.30%]",-1.0569,-0.1955,-0.8614,"[-0.8614, -0.8614]",completed_comparison
+full_system_vs_single_agent,single-agent,0.26%,0.00%,0.26%,"[0.26%, 0.26%]",-1.0569,0.0000,-1.0569,"[-1.0569, -1.0569]",partial_run_comparison

@@ -1,0 +1,22 @@
+{
+  "key": "6b4e608f141e829e64feea92a82a6b4e99fcf00ac70060ddd9927df1fffc7a1d",
+  "agent": "Technical",
+  "ticker": "MSFT",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: BUY  \nSCORE: 78  \nANALYSIS: Microsoft’s close price of $519.71 sits above both its 50‑day ($512.64) and 200‑day ($451.29) moving averages, indicating a clear uptrend. The 14‑day RSI at 66.1 confirms bullish momentum while remaining comfortably below overbought levels, supporting a favorable entry point.",
+  "usage": {
+    "queue_time": 0.34740185,
+    "prompt_tokens": 174,
+    "prompt_time": 0.006985456,
+    "completion_tokens": 324,
+    "completion_time": 0.680750574,
+    "total_tokens": 498,
+    "total_time": 0.68773603,
+    "completion_tokens_details": {
+      "reasoning_tokens": 230
+    }
+  }
+}

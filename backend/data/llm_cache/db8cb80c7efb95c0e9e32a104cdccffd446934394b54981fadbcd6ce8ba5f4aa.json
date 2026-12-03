@@ -1,0 +1,22 @@
+{
+  "key": "db8cb80c7efb95c0e9e32a104cdccffd446934394b54981fadbcd6ce8ba5f4aa",
+  "agent": "Technical",
+  "ticker": "NVDA",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "VERDICT: HOLD  \nSCORE: 58  \nANALYSIS: NVDA is trading below its 50‑day moving average, indicating short‑term bearish pressure, but remains above the 200‑day moving average, preserving a longer‑term uptrend. The 14‑day RSI at 32.7 suggests the stock is approaching oversold conditions, offering limited upside potential without a clear breakout.",
+  "usage": {
+    "queue_time": 0.1575899,
+    "prompt_tokens": 174,
+    "prompt_time": 0.008183628,
+    "completion_tokens": 310,
+    "completion_time": 0.646297926,
+    "total_tokens": 484,
+    "total_time": 0.654481554,
+    "completion_tokens_details": {
+      "reasoning_tokens": 218
+    }
+  }
+}

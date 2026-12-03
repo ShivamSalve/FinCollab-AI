@@ -1,0 +1,22 @@
+{
+  "key": "7f27f46c41857a473d387350f83cd5caee47b18335dc02899deedef8d7ba45f5",
+  "agent": "Risk",
+  "ticker": "AAPL",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "VERDICT: HOLD  \nSCORE: 68  \nANALYSIS: AAPL’s 95 % parametric VaR of –1.97 % indicates modest one‑day tail risk, while its beta of 1.05 suggests slightly higher volatility than the market but not extreme. Given the risk level stays comfortably within the 18 % single‑stock exposure limit, the stock appears fairly priced with limited downside, supporting a neutral (hold) stance.",
+  "usage": {
+    "queue_time": 1.140807313,
+    "prompt_tokens": 168,
+    "prompt_time": 0.00826863,
+    "completion_tokens": 266,
+    "completion_time": 0.570716217,
+    "total_tokens": 434,
+    "total_time": 0.578984847,
+    "completion_tokens_details": {
+      "reasoning_tokens": 162
+    }
+  }
+}

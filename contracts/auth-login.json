@@ -1,0 +1,32 @@
+{
+  "id": "auth-login",
+  "method": "POST",
+  "url": "/api/auth/login",
+  "requestBody": {
+    "email": "",
+    "password": ""
+  },
+  "responseExamples": [
+    {
+      "status": 400,
+      "example": {
+        "msg": "Enter email and password"
+      },
+      "source": "captured"
+    },
+    {
+      "status": 200,
+      "example": {
+        "token": "<jwt>",
+        "user": {
+          "id": "507f1f77bcf86cd799439011",
+          "name": "Contract User",
+          "email": "contract@example.test",
+          "income": 0,
+          "hasSetIncome": false
+        }
+      },
+      "source": "success response shape from route"
+    }
+  ]
+}

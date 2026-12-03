@@ -1,0 +1,22 @@
+{
+  "key": "73c1ea5457528fc145280923cdc13f6292f2bf401be0a3bdbab51217a4f28aad",
+  "agent": "Technical",
+  "ticker": "AAPL",
+  "date": "2025-10-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0.1,
+  "seed": 42,
+  "response": "VERDICT: HOLD  \nSCORE: 68  \nANALYSIS: AAPL is trading well above its 50‑day and 200‑day moving averages, confirming a strong bullish trend. However, the 14‑day RSI of 81.7 signals an overbought condition, suggesting caution and a potential short‑term pullback.",
+  "usage": {
+    "queue_time": 0.328867651,
+    "prompt_tokens": 174,
+    "prompt_time": 0.006952829,
+    "completion_tokens": 229,
+    "completion_time": 0.48192738,
+    "total_tokens": 403,
+    "total_time": 0.488880209,
+    "completion_tokens_details": {
+      "reasoning_tokens": 149
+    }
+  }
+}

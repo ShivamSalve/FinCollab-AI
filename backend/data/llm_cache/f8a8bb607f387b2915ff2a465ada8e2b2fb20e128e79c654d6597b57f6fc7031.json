@@ -1,0 +1,22 @@
+{
+  "key": "f8a8bb607f387b2915ff2a465ada8e2b2fb20e128e79c654d6597b57f6fc7031",
+  "agent": "Scenario",
+  "ticker": "MSFT",
+  "date": "2025-12-01",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "seed": 42,
+  "response": "PASS_COUNT: 2  \nVERDICT: HOLD  \nANALYSIS: Microsoft’s beta of 1.15 amplifies the projected -3.2% and +13.8% impacts to –3.7% and +15.9%, both within a tolerable range, while the –6.3% stagflation shock becomes –7.2%, exceeding the resilience threshold. With two of three scenarios deemed resilient, the stock merits a neutral stance pending further market developments.",
+  "usage": {
+    "queue_time": 0.315835227,
+    "prompt_tokens": 212,
+    "prompt_time": 0.010383163,
+    "completion_tokens": 404,
+    "completion_time": 0.856725709,
+    "total_tokens": 616,
+    "total_time": 0.867108872,
+    "completion_tokens_details": {
+      "reasoning_tokens": 296
+    }
+  }
+}
